@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-ink-50 text-ink-900;
+  }
+}
+
+@layer utilities {
+  /* Long statutory excerpts read better with a wrapped monospace block. */
+  .excerpt {
+    @apply whitespace-pre-wrap break-words font-mono text-[12px] leading-relaxed;
+  }
+}

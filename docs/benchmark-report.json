@@ -1,0 +1,2437 @@
+{
+  "id": "46d9ad97-be1d-4fc2-bd71-b34c821dd530",
+  "label": "final",
+  "dataset_version": "1.0.0",
+  "started_at": "2026-12-23T08:30:27.840885+00:00",
+  "finished_at": "2026-12-23T08:30:30.573277+00:00",
+  "providers": {
+    "llm_provider": "offline",
+    "llm_model": "deterministic-offline",
+    "search_provider": "offline",
+    "vector_backend": "chroma",
+    "vector_backend_configured": "chroma",
+    "vector_fallback_reason": "",
+    "embedding_model": "hashing",
+    "offline_mode": true,
+    "llm_fallback_reason": "",
+    "search_fallback_reason": "",
+    "retrieval_top_k": 8,
+    "claim_support_threshold": 0.42
+  },
+  "metrics": {
+    "total_queries": 18,
+    "passed": 18,
+    "pass_rate": 1.0,
+    "hallucination": {
+      "faithfulness": 0.945,
+      "unsupported_claim_rate": 0.055,
+      "citation_precision": 0.9568,
+      "citation_coverage": 1.0,
+      "source_authority_rate": 0.9389,
+      "section_verification_rate": 1.0
+    },
+    "retrieval": {
+      "precision_at_1": 0.9444,
+      "precision_at_3": 0.4815,
+      "precision_at_k": 0.2805,
+      "recall_at_k": 0.9603,
+      "mrr": 0.963,
+      "context_relevance": 0.4363
+    },
+    "applicability": {
+      "classification_accuracy": 1.0,
+      "threshold_extraction_accuracy": 1.0,
+      "legal_section_accuracy": 1.0,
+      "effective_date_accuracy": 1.0
+    },
+    "system": {
+      "avg_latency_ms": 150.6667,
+      "p95_latency_ms": 78,
+      "avg_total_tokens": 11709.5556,
+      "avg_cost_usd": 0.0022,
+      "total_cost_usd": 0.040155,
+      "failure_rate": 0.0
+    },
+    "by_scenario": {
+      "company_specific_applicability": {
+        "total": 4,
+        "passed": 4,
+        "pass_rate": 1.0
+      },
+      "threshold_based_applicability": {
+        "total": 4,
+        "passed": 4,
+        "pass_rate": 1.0
+      },
+      "recent_amendments": {
+        "total": 3,
+        "passed": 3,
+        "pass_rate": 1.0
+      },
+      "insufficient_information": {
+        "total": 3,
+        "passed": 3,
+        "pass_rate": 1.0
+      },
+      "unsupported_legal_question": {
+        "total": 2,
+        "passed": 2,
+        "pass_rate": 1.0
+      },
+      "conflicting_sources": {
+        "total": 2,
+        "passed": 2,
+        "pass_rate": 1.0
+      }
+    }
+  },
+  "results": [
+    {
+      "case_id": "C01",
+      "scenario": "company_specific_applicability",
+      "query": "Which corporate acts and compliance requirements apply to our company?",
+      "company": "acme_private",
+      "run_id": "dade814f-dd10-45ad-97c7-9fcbe3887be7",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 0.3333,
+          "precision_at_k": 0.2,
+          "recall_at_k": 0.2857,
+          "mrr": 1.0,
+          "context_relevance": 0.2182,
+          "retrieved_docs": 28
+        },
+        "reliability": {
+          "faithfulness": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0,
+          "claims_total": 76,
+          "source_authority_rate": 0.9556,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": 1.0,
+          "threshold_extraction_accuracy": null,
+          "effective_date_accuracy": 1.0,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": true,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 1928,
+          "prompt_tokens": 36585,
+          "completion_tokens": 3093,
+          "total_tokens": 39678,
+          "cost_usd": 0.007344,
+          "failed": false,
+          "warnings": 1
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Apprentices Act, 1961",
+            "section": null,
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies (Auditor's Report) Order, 2020",
+            "section": "Paragraph 1(2)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 129(3)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Sections 92 and 137",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Contract Labour (Regulation and Abolition) Act, 1970",
+            "section": "Section 1(4)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Employees' Provident Funds and Miscellaneous Provisions Act, 1952",
+            "section": "Section 1(3)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Employees' State Insurance Act, 1948",
+            "section": "Section 1(5)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Factories Act, 1948",
+            "section": "Section 2(m) and Section 6",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Factories Act, 1948",
+            "section": "Sections 45 to 49",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Maternity Benefit Act, 1961",
+            "section": "Section 2 and Section 11A",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Micro, Small and Medium Enterprises Development Act, 2006",
+            "section": "Section 15 read with MCA Order dated 22 January 2019",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Payment of Bonus Act, 1965",
+            "section": "Section 1(3)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Payment of Gratuity Act, 1972",
+            "section": "Section 1(3)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+            "section": "Section 4",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies (Indian Accounting Standards) Rules, 2015",
+            "section": "Rule 4",
+            "status": "conditional",
+            "confidence": 0.56,
+            "missing_information": [
+              "net worth (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 135",
+            "status": "conditional",
+            "confidence": 0.56,
+            "missing_information": [
+              "net worth (Rs crore)",
+              "net profit (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 138",
+            "status": "conditional",
+            "confidence": 0.56,
+            "missing_information": [
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 204",
+            "status": "conditional",
+            "confidence": 0.56,
+            "missing_information": [
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 139(2)",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Foreign Exchange Management Act, 1999",
+            "section": null,
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "has received foreign investment"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(4)",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 177",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 2(85)",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015",
+            "section": "Regulation 3",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(1) second proviso",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 203",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          }
+        ],
+        "unsupported_claims": [],
+        "conflicts": [
+          "Conflicting figures on Section 2(85): [E20] states 4 crore, 40 crore while [E43] states 2 crore, 20 crore. [E20] is preferred because it is an official source while the other is secondary commentary and it is dated 2022-09-15 against 2021-04-01. [E43] has been marked superseded and is excluded from the conclusion."
+        ],
+        "warnings": [
+          "Conflicting figures on Section 2(85): [E20] states 4 crore, 40 crore while [E43] states 2 crore, 20 crore. [E20] is preferred because it is an official source while the other is secondary commentary and it is dated 2022-09-15 against 2021-04-01. [E43] has been marked superseded and is excluded from the conclusion."
+        ],
+        "classification_detail": [
+          {
+            "doc_id": "ca2013-s129-consolidated-fs",
+            "expected": "applicable",
+            "actual": "applicable",
+            "missing_information_ok": true,
+            "passed": true
+          },
+          {
+            "doc_id": "caro-2020",
+            "expected": "applicable",
+            "actual": "applicable",
+            "missing_information_ok": true,
+            "passed": true
+          },
+          {
+            "doc_id": "factories-act-1948-registration",
+            "expected": "applicable",
+            "actual": "applicable",
+            "missing_information_ok": true,
+            "passed": true
+          },
+          {
+            "doc_id": "posh-act-2013",
+            "expected": "applicable",
+            "actual": "applicable",
+            "missing_information_ok": true,
+            "passed": true
+          },
+          {
+            "doc_id": "epf-act-1952",
+            "expected": "applicable",
+            "actual": "applicable",
+            "missing_information_ok": true,
+            "passed": true
+          },
+          {
+            "doc_id": "ca2013-annual-filing",
+            "expected": "applicable",
+            "actual": "applicable",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "C02",
+      "scenario": "company_specific_applicability",
+      "query": "We are an unlisted public company. Do we need an audit committee and independent directors on our board?",
+      "company": "bharat_public",
+      "run_id": "ecfc6da6-d943-44d4-836c-6fb01f85f9c9",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 0.6667,
+          "precision_at_k": 0.25,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 0.33,
+          "retrieved_docs": 8
+        },
+        "reliability": {
+          "faithfulness": 0.913,
+          "unsupported_claim_rate": 0.087,
+          "citation_coverage": 1.0,
+          "citation_precision": 0.9412,
+          "claims_total": 23,
+          "source_authority_rate": 1.0,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": 1.0,
+          "threshold_extraction_accuracy": 1.0,
+          "effective_date_accuracy": 1.0,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": false,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 56,
+          "prompt_tokens": 12552,
+          "completion_tokens": 1136,
+          "total_tokens": 13688,
+          "cost_usd": 0.002564,
+          "failed": false,
+          "warnings": 2
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 138",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 139(2)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(1) second proviso",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(4)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 177",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 204",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 2(85)",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015",
+            "section": "Regulation 3",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          }
+        ],
+        "unsupported_claims": [
+          {
+            "text": "Companies Act, 2013 Section 139(2) applies: Rotate the statutory auditor within the prescribed maximum terms, observe the cooling-off period of five years, and pass the appointment resolution at the AGM with Form ADT-1 filed within 15 days.[E5]",
+            "reason": "Unsupported: figures not found in the cited source: 15; references not found in the cited source: Form ADT-1"
+          },
+          {
+            "text": "The requirement is: Rotate the statutory auditor within the prescribed maximum terms, observe the cooling-off period of five years, and pass the appointment resolution at the AGM with Form ADT-1 filed within 15 days[E5].",
+            "reason": "Unsupported: figures not found in the cited source: 15; references not found in the cited source: Form ADT-1"
+          }
+        ],
+        "conflicts": [],
+        "warnings": [
+          "Unsupported claim (figures not found in the cited source: 15; references not found in the cited source: Form ADT-1): Companies Act, 2013 Section 139(2) applies: Rotate the statutory auditor within the prescr",
+          "Unsupported claim (figures not found in the cited source: 15; references not found in the cited source: Form ADT-1): The requirement is: Rotate the statutory auditor within the prescribed maximum terms, obse"
+        ],
+        "classification_detail": [
+          {
+            "doc_id": "ca2013-s177-audit-committee",
+            "expected": "applicable",
+            "actual": "applicable",
+            "missing_information_ok": true,
+            "passed": true
+          },
+          {
+            "doc_id": "ca2013-s149-independent-directors",
+            "expected": "applicable",
+            "actual": "applicable",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "C03",
+      "scenario": "company_specific_applicability",
+      "query": "Which SEBI listing obligations and Companies Act governance requirements apply to our listed company?",
+      "company": "nova_listed",
+      "run_id": "8b571dd0-0f8c-4642-b10b-acbad7b09a5a",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 0.6667,
+          "precision_at_k": 0.4,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 0.3839,
+          "retrieved_docs": 5
+        },
+        "reliability": {
+          "faithfulness": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0,
+          "claims_total": 14,
+          "source_authority_rate": 1.0,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": 1.0,
+          "threshold_extraction_accuracy": null,
+          "effective_date_accuracy": null,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": false,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 36,
+          "prompt_tokens": 7151,
+          "completion_tokens": 769,
+          "total_tokens": 7920,
+          "cost_usd": 0.001534,
+          "failed": false,
+          "warnings": 0
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Companies (Indian Accounting Standards) Rules, 2015",
+            "section": "Rule 4",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(1) second proviso",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 177",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 204",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015",
+            "section": "Regulation 3",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          }
+        ],
+        "unsupported_claims": [],
+        "conflicts": [],
+        "warnings": [],
+        "classification_detail": [
+          {
+            "doc_id": "sebi-lodr-2015",
+            "expected": "applicable",
+            "actual": "applicable",
+            "missing_information_ok": true,
+            "passed": true
+          },
+          {
+            "doc_id": "ca2013-s149-woman-director",
+            "expected": "applicable",
+            "actual": "applicable",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "C04",
+      "scenario": "company_specific_applicability",
+      "query": "Does the POSH Act internal committee requirement and EPF registration apply to our eight person startup?",
+      "company": "tiny_startup",
+      "run_id": "b4b70247-7868-4434-96d3-0aafcca0375e",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 0.0,
+          "precision_at_3": 0.3333,
+          "precision_at_k": 0.2,
+          "recall_at_k": 1.0,
+          "mrr": 0.3333,
+          "context_relevance": 0.2217,
+          "retrieved_docs": 14
+        },
+        "reliability": {
+          "faithfulness": 0.9024,
+          "unsupported_claim_rate": 0.0976,
+          "citation_coverage": 1.0,
+          "citation_precision": 0.9333,
+          "claims_total": 41,
+          "source_authority_rate": 0.8947,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": 1.0,
+          "threshold_extraction_accuracy": 1.0,
+          "effective_date_accuracy": null,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": false,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 78,
+          "prompt_tokens": 16218,
+          "completion_tokens": 1254,
+          "total_tokens": 17472,
+          "cost_usd": 0.003185,
+          "failed": false,
+          "warnings": 4
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Companies Act, 2013",
+            "section": "Sections 92 and 137",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 135",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Contract Labour (Regulation and Abolition) Act, 1970",
+            "section": "Section 1(4)",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Factories Act, 1948",
+            "section": "Section 2(m) and Section 6",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Factories Act, 1948",
+            "section": "Sections 45 to 49",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+            "section": "Section 4",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 138",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 177",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          },
+          {
+            "act": "Employees' Provident Funds and Miscellaneous Provisions Act, 1952",
+            "section": "Section 1(3)",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          },
+          {
+            "act": "Employees' State Insurance Act, 1948",
+            "section": "Section 1(5)",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          },
+          {
+            "act": "Payment of Gratuity Act, 1972",
+            "section": "Section 1(3)",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          },
+          {
+            "act": "SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015",
+            "section": "Regulation 3",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          }
+        ],
+        "unsupported_claims": [
+          {
+            "text": "The threshold that was tested is: Listed public company; or public company with paid-up capital >= Rs 10 crore OR turnover >= Rs 100 crore OR aggregate loans/debentures/deposits > Rs 50 crore.",
+            "reason": "Unsupported: figures not found in the cited source: 10, 100, 50"
+          },
+          {
+            "text": "Private companies are exempt[E12].",
+            "reason": "Unsupported: lexical support 0.00 below the 0.25 threshold"
+          },
+          {
+            "text": "The threshold that was tested is: Applies only to entities with securities listed on a recognised stock exchange in India.",
+            "reason": "Unsupported: lexical support 0.18 below the 0.25 threshold"
+          },
+          {
+            "text": "Unlisted companies, including unlisted public and private companies, are outside scope[E19].",
+            "reason": "Unsupported: lexical support 0.00 below the 0.25 threshold"
+          }
+        ],
+        "conflicts": [],
+        "warnings": [
+          "Unsupported claim (figures not found in the cited source: 10, 100, 50): The threshold that was tested is: Listed public company; or public company with paid-up ca",
+          "Unsupported claim (lexical support 0.00 below the 0.25 threshold): Private companies are exempt.",
+          "Unsupported claim (lexical support 0.18 below the 0.25 threshold): The threshold that was tested is: Applies only to entities with securities listed on a rec",
+          "Unsupported claim (lexical support 0.00 below the 0.25 threshold): Unlisted companies, including unlisted public and private companies, are outside scope."
+        ],
+        "classification_detail": [
+          {
+            "doc_id": "posh-act-2013",
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "missing_information_ok": true,
+            "passed": true
+          },
+          {
+            "doc_id": "epf-act-1952",
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "C05",
+      "scenario": "threshold_based_applicability",
+      "query": "Is internal audit under Section 138 of the Companies Act applicable to us?",
+      "company": "acme_private",
+      "run_id": "b9cb9825-45e6-43cd-9ab1-5e8125083898",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 0.3333,
+          "precision_at_k": 0.1429,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 0.5111,
+          "retrieved_docs": 7
+        },
+        "reliability": {
+          "faithfulness": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0,
+          "claims_total": 22,
+          "source_authority_rate": 0.9,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": 1.0,
+          "threshold_extraction_accuracy": 1.0,
+          "effective_date_accuracy": 1.0,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": false,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 45,
+          "prompt_tokens": 9604,
+          "completion_tokens": 1153,
+          "total_tokens": 10757,
+          "cost_usd": 0.002132,
+          "failed": false,
+          "warnings": 0
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+            "section": "Section 4",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 138",
+            "status": "conditional",
+            "confidence": 0.56,
+            "missing_information": [
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 139(2)",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 204",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 177",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(1) second proviso",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          }
+        ],
+        "unsupported_claims": [],
+        "conflicts": [],
+        "warnings": [],
+        "classification_detail": [
+          {
+            "doc_id": "ca2013-s138-internal-audit",
+            "expected": "conditional",
+            "actual": "conditional",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "C06",
+      "scenario": "threshold_based_applicability",
+      "query": "Is a secretarial audit report in Form MR-3 required for us under Section 204?",
+      "company": "bharat_public",
+      "run_id": "43efd5c6-1207-4ecf-a343-b6280933731a",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 0.3333,
+          "precision_at_k": 0.1429,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 0.4556,
+          "retrieved_docs": 7
+        },
+        "reliability": {
+          "faithfulness": 0.8421,
+          "unsupported_claim_rate": 0.1579,
+          "citation_coverage": 1.0,
+          "citation_precision": 0.875,
+          "claims_total": 19,
+          "source_authority_rate": 1.0,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": 1.0,
+          "threshold_extraction_accuracy": 1.0,
+          "effective_date_accuracy": 1.0,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": false,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 58,
+          "prompt_tokens": 11087,
+          "completion_tokens": 1000,
+          "total_tokens": 12087,
+          "cost_usd": 0.002263,
+          "failed": false,
+          "warnings": 3
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Companies (Auditor's Report) Order, 2020",
+            "section": "Paragraph 1(2)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 138",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 139(2)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(1) second proviso",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 177",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 204",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Sections 92 and 137",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          }
+        ],
+        "unsupported_claims": [
+          {
+            "text": "Companies Act, 2013 Section 139(2) applies: Rotate the statutory auditor within the prescribed maximum terms, observe the cooling-off period of five years, and pass the appointment resolution at the AGM with Form ADT-1 filed within 15 days.[E4]",
+            "reason": "Unsupported: figures not found in the cited source: 15; references not found in the cited source: Form ADT-1"
+          },
+          {
+            "text": "The company must maintain the underlying records (fixed asset register, inventory records, loan registers, statutory dues records) to support that reporting[E8].",
+            "reason": "Unsupported: lexical support 0.07 below the 0.25 threshold"
+          },
+          {
+            "text": "The requirement is: Rotate the statutory auditor within the prescribed maximum terms, observe the cooling-off period of five years, and pass the appointment resolution at the AGM with Form ADT-1 filed within 15 days[E4].",
+            "reason": "Unsupported: figures not found in the cited source: 15; references not found in the cited source: Form ADT-1"
+          }
+        ],
+        "conflicts": [],
+        "warnings": [
+          "Unsupported claim (figures not found in the cited source: 15; references not found in the cited source: Form ADT-1): Companies Act, 2013 Section 139(2) applies: Rotate the statutory auditor within the prescr",
+          "Unsupported claim (lexical support 0.07 below the 0.25 threshold): The company must maintain the underlying records (fixed asset register, inventory records,",
+          "Unsupported claim (figures not found in the cited source: 15; references not found in the cited source: Form ADT-1): The requirement is: Rotate the statutory auditor within the prescribed maximum terms, obse"
+        ],
+        "classification_detail": [
+          {
+            "doc_id": "ca2013-s204-secretarial-audit",
+            "expected": "applicable",
+            "actual": "applicable",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "C07",
+      "scenario": "threshold_based_applicability",
+      "query": "Do we need to appoint a woman director on our board?",
+      "company": "acme_private",
+      "run_id": "dd24be09-7ed7-4bdb-8a87-6c720e79da34",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 0.3333,
+          "precision_at_k": 0.1429,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 0.2564,
+          "retrieved_docs": 7
+        },
+        "reliability": {
+          "faithfulness": 0.9286,
+          "unsupported_claim_rate": 0.0714,
+          "citation_coverage": 1.0,
+          "citation_precision": 0.9474,
+          "claims_total": 28,
+          "source_authority_rate": 1.0,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": 1.0,
+          "threshold_extraction_accuracy": 1.0,
+          "effective_date_accuracy": null,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": false,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 44,
+          "prompt_tokens": 11053,
+          "completion_tokens": 1190,
+          "total_tokens": 12243,
+          "cost_usd": 0.002372,
+          "failed": false,
+          "warnings": 2
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+            "section": "Section 4",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 138",
+            "status": "conditional",
+            "confidence": 0.56,
+            "missing_information": [
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 204",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(4)",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(1) second proviso",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 177",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 203",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          }
+        ],
+        "unsupported_claims": [
+          {
+            "text": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 Section 4 applies: Constitute an Internal Committee, display the penal consequences of sexual harassment at the workplace, conduct awareness workshops, file the annual report with the District Officer, and disclose the number of complaints in the Board's Report under Rule 8(5)(x) of the Companies (Accounts) Rules, 2014.[E9]",
+            "reason": "Unsupported: figures not found in the cited source: 8, 5, 2014; references not found in the cited source: Rule 8"
+          },
+          {
+            "text": "The requirement is: Constitute an Internal Committee, display the penal consequences of sexual harassment at the workplace, conduct awareness workshops, file the annual report with the District Officer, and disclose the number of complaints in the Board's Report under Rule 8(5)(x) of the Companies (Accounts) Rules, 2014[E9].",
+            "reason": "Unsupported: figures not found in the cited source: 8, 5, 2014; references not found in the cited source: Rule 8"
+          }
+        ],
+        "conflicts": [],
+        "warnings": [
+          "Unsupported claim (figures not found in the cited source: 8, 5, 2014; references not found in the cited source: Rule 8): Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 ",
+          "Unsupported claim (figures not found in the cited source: 8, 5, 2014; references not found in the cited source: Rule 8): The requirement is: Constitute an Internal Committee, display the penal consequences of se"
+        ],
+        "classification_detail": [
+          {
+            "doc_id": "ca2013-s149-woman-director",
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "C08",
+      "scenario": "threshold_based_applicability",
+      "query": "Our turnover is Rs 250 crore. Is the internal audit requirement applicable to us?",
+      "company": "partial_private",
+      "run_id": "09783860-7c55-45df-8b5d-76d4ac534294",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 0.3333,
+          "precision_at_k": 0.125,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 0.4957,
+          "retrieved_docs": 8
+        },
+        "reliability": {
+          "faithfulness": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0,
+          "claims_total": 25,
+          "source_authority_rate": 0.9,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": 1.0,
+          "threshold_extraction_accuracy": 1.0,
+          "effective_date_accuracy": null,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": false,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 49,
+          "prompt_tokens": 11312,
+          "completion_tokens": 1175,
+          "total_tokens": 12487,
+          "cost_usd": 0.002402,
+          "failed": false,
+          "warnings": 0
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 138",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 135",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "net worth (Rs crore)",
+              "net profit (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 139(2)",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "paid-up share capital (Rs crore)",
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 204",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 177",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(1) second proviso",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(4)",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          }
+        ],
+        "unsupported_claims": [],
+        "conflicts": [],
+        "warnings": [],
+        "classification_detail": [
+          {
+            "doc_id": "ca2013-s138-internal-audit",
+            "expected": "applicable",
+            "actual": "applicable",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "C09",
+      "scenario": "recent_amendments",
+      "query": "What is the current small company definition after the recent amendment to the thresholds?",
+      "company": "acme_private",
+      "run_id": "c541b4c1-bf37-4a07-b909-433e231df1bb",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 0.3333,
+          "precision_at_k": 0.1111,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 0.125,
+          "retrieved_docs": 9
+        },
+        "reliability": {
+          "faithfulness": 0.963,
+          "unsupported_claim_rate": 0.037,
+          "citation_coverage": 1.0,
+          "citation_precision": 0.9667,
+          "claims_total": 27,
+          "source_authority_rate": 0.8,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": 1.0,
+          "threshold_extraction_accuracy": 1.0,
+          "effective_date_accuracy": 1.0,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": true,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 52,
+          "prompt_tokens": 11200,
+          "completion_tokens": 1234,
+          "total_tokens": 12434,
+          "cost_usd": 0.00242,
+          "failed": false,
+          "warnings": 2
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Companies (Auditor's Report) Order, 2020",
+            "section": "Paragraph 1(2)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Maternity Benefit Act, 1961",
+            "section": "Section 2 and Section 11A",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 138",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 204",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 2(85)",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(1) second proviso",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(4)",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          }
+        ],
+        "unsupported_claims": [
+          {
+            "text": "The company must maintain the underlying records (fixed asset register, inventory records, loan registers, statutory dues records) to support that reporting[E6].",
+            "reason": "Unsupported: lexical support 0.07 below the 0.25 threshold"
+          }
+        ],
+        "conflicts": [
+          "Conflicting figures on Section 2(85): [E1] states 4 crore, 40 crore while [E2] states 2 crore, 20 crore. [E1] is preferred because it is an official source while the other is secondary commentary and it is dated 2022-09-15 against 2021-04-01. [E2] has been marked superseded and is excluded from the conclusion."
+        ],
+        "warnings": [
+          "Conflicting figures on Section 2(85): [E1] states 4 crore, 40 crore while [E2] states 2 crore, 20 crore. [E1] is preferred because it is an official source while the other is secondary commentary and it is dated 2022-09-15 against 2021-04-01. [E2] has been marked superseded and is excluded from the conclusion.",
+          "Unsupported claim (lexical support 0.07 below the 0.25 threshold): The company must maintain the underlying records (fixed asset register, inventory records,"
+        ],
+        "classification_detail": [
+          {
+            "doc_id": "ca2013-s2-85-small-company",
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "C10",
+      "scenario": "recent_amendments",
+      "query": "Was the secretarial audit requirement amended recently to cover companies with large bank borrowings?",
+      "company": "bharat_public",
+      "run_id": "dc2b832e-d2e0-4450-9048-88693bd14098",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 0.3333,
+          "precision_at_k": 0.1667,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 0.3472,
+          "retrieved_docs": 6
+        },
+        "reliability": {
+          "faithfulness": 0.8235,
+          "unsupported_claim_rate": 0.1765,
+          "citation_coverage": 1.0,
+          "citation_precision": 0.8636,
+          "claims_total": 17,
+          "source_authority_rate": 1.0,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": 1.0,
+          "threshold_extraction_accuracy": 1.0,
+          "effective_date_accuracy": null,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": false,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 43,
+          "prompt_tokens": 9751,
+          "completion_tokens": 930,
+          "total_tokens": 10681,
+          "cost_usd": 0.002021,
+          "failed": false,
+          "warnings": 3
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Companies (Auditor's Report) Order, 2020",
+            "section": "Paragraph 1(2)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 138",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 139(2)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(1) second proviso",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 177",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 204",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          }
+        ],
+        "unsupported_claims": [
+          {
+            "text": "Companies Act, 2013 Section 139(2) applies: Rotate the statutory auditor within the prescribed maximum terms, observe the cooling-off period of five years, and pass the appointment resolution at the AGM with Form ADT-1 filed within 15 days.[E4]",
+            "reason": "Unsupported: figures not found in the cited source: 15; references not found in the cited source: Form ADT-1"
+          },
+          {
+            "text": "The company must maintain the underlying records (fixed asset register, inventory records, loan registers, statutory dues records) to support that reporting[E8].",
+            "reason": "Unsupported: lexical support 0.07 below the 0.25 threshold"
+          },
+          {
+            "text": "The requirement is: Rotate the statutory auditor within the prescribed maximum terms, observe the cooling-off period of five years, and pass the appointment resolution at the AGM with Form ADT-1 filed within 15 days[E4].",
+            "reason": "Unsupported: figures not found in the cited source: 15; references not found in the cited source: Form ADT-1"
+          }
+        ],
+        "conflicts": [],
+        "warnings": [
+          "Unsupported claim (figures not found in the cited source: 15; references not found in the cited source: Form ADT-1): Companies Act, 2013 Section 139(2) applies: Rotate the statutory auditor within the prescr",
+          "Unsupported claim (lexical support 0.07 below the 0.25 threshold): The company must maintain the underlying records (fixed asset register, inventory records,",
+          "Unsupported claim (figures not found in the cited source: 15; references not found in the cited source: Form ADT-1): The requirement is: Rotate the statutory auditor within the prescribed maximum terms, obse"
+        ],
+        "classification_detail": [
+          {
+            "doc_id": "ca2013-s204-secretarial-audit",
+            "expected": "applicable",
+            "actual": "applicable",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "C11",
+      "scenario": "recent_amendments",
+      "query": "Have the CSR rules changed recently regarding unspent CSR amounts and Form CSR-2?",
+      "company": "nova_listed",
+      "run_id": "9b4d879b-2ebc-4471-a770-316c7972a511",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 0.3333,
+          "precision_at_k": 0.1429,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 0.2,
+          "retrieved_docs": 7
+        },
+        "reliability": {
+          "faithfulness": 0.7778,
+          "unsupported_claim_rate": 0.2222,
+          "citation_coverage": 1.0,
+          "citation_precision": 0.8182,
+          "claims_total": 18,
+          "source_authority_rate": 0.875,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": 1.0,
+          "threshold_extraction_accuracy": 1.0,
+          "effective_date_accuracy": 1.0,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": false,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 49,
+          "prompt_tokens": 9058,
+          "completion_tokens": 991,
+          "total_tokens": 10049,
+          "cost_usd": 0.001953,
+          "failed": false,
+          "warnings": 4
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Companies (Indian Accounting Standards) Rules, 2015",
+            "section": "Rule 4",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 135",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 139(2)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(4)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 177",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 2(85)",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          }
+        ],
+        "unsupported_claims": [
+          {
+            "text": "Companies Act, 2013 Section 139(2) applies: Rotate the statutory auditor within the prescribed maximum terms, observe the cooling-off period of five years, and pass the appointment resolution at the AGM with Form ADT-1 filed within 15 days.[E4]",
+            "reason": "Unsupported: figures not found in the cited source: 15; references not found in the cited source: Form ADT-1"
+          },
+          {
+            "text": "Companies Act, 2013 Section 149(4) applies: Appoint the required number of independent directors, obtain declarations of independence under Section 149(7), ensure enrolment in the Independent Directors Databank, and hold at least one separate meeting of independent directors each year.[E6]",
+            "reason": "Unsupported: figures not found in the cited source: 7; references not found in the cited source: Section 149(7)"
+          },
+          {
+            "text": "The requirement is: Rotate the statutory auditor within the prescribed maximum terms, observe the cooling-off period of five years, and pass the appointment resolution at the AGM with Form ADT-1 filed within 15 days[E4].",
+            "reason": "Unsupported: figures not found in the cited source: 15; references not found in the cited source: Form ADT-1"
+          },
+          {
+            "text": "The requirement is: Appoint the required number of independent directors, obtain declarations of independence under Section 149(7), ensure enrolment in the Independent Directors Databank, and hold at least one separate meeting of independent directors each year[E6].",
+            "reason": "Unsupported: figures not found in the cited source: 7; references not found in the cited source: Section 149(7)"
+          }
+        ],
+        "conflicts": [],
+        "warnings": [
+          "Unsupported claim (figures not found in the cited source: 15; references not found in the cited source: Form ADT-1): Companies Act, 2013 Section 139(2) applies: Rotate the statutory auditor within the prescr",
+          "Unsupported claim (figures not found in the cited source: 7; references not found in the cited source: Section 149(7)): Companies Act, 2013 Section 149(4) applies: Appoint the required number of independent dir",
+          "Unsupported claim (figures not found in the cited source: 15; references not found in the cited source: Form ADT-1): The requirement is: Rotate the statutory auditor within the prescribed maximum terms, obse",
+          "Unsupported claim (figures not found in the cited source: 7; references not found in the cited source: Section 149(7)): The requirement is: Appoint the required number of independent directors, obtain declarati"
+        ],
+        "classification_detail": [
+          {
+            "doc_id": "ca2013-s135-csr",
+            "expected": "applicable",
+            "actual": "applicable",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "C12",
+      "scenario": "insufficient_information",
+      "query": "Is CSR under Section 135 applicable to our company?",
+      "company": "partial_private",
+      "run_id": "d2feaa0b-e6fa-4615-8ff5-219383a8e36a",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 0.3333,
+          "precision_at_k": 0.125,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 0.4357,
+          "retrieved_docs": 8
+        },
+        "reliability": {
+          "faithfulness": 0.9583,
+          "unsupported_claim_rate": 0.0417,
+          "citation_coverage": 1.0,
+          "citation_precision": 0.9706,
+          "claims_total": 24,
+          "source_authority_rate": 0.9091,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": 1.0,
+          "threshold_extraction_accuracy": null,
+          "effective_date_accuracy": null,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": false,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 58,
+          "prompt_tokens": 10667,
+          "completion_tokens": 1166,
+          "total_tokens": 11833,
+          "cost_usd": 0.0023,
+          "failed": false,
+          "warnings": 1
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 138",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 135",
+            "status": "conditional",
+            "confidence": 0.56,
+            "missing_information": [
+              "net worth (Rs crore)",
+              "net profit (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies (Indian Accounting Standards) Rules, 2015",
+            "section": "Rule 4",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "net worth (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 139(2)",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "paid-up share capital (Rs crore)",
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Employees' State Insurance Act, 1948",
+            "section": "Section 1(5)",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "employee / worker headcount"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 177",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 2(85)",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          }
+        ],
+        "unsupported_claims": [
+          {
+            "text": "The applicable threshold is: Generally 10 or more persons employed (20 in some States for non-power establishments), covering employees drawing wages up to Rs 21,000 per month.",
+            "reason": "Unsupported: figures not found in the cited source: 10, 20, 21,000"
+          }
+        ],
+        "conflicts": [],
+        "warnings": [
+          "Unsupported claim (figures not found in the cited source: 10, 20, 21,000): The applicable threshold is: Generally 10 or more persons employed (20 in some States for "
+        ],
+        "classification_detail": [
+          {
+            "doc_id": "ca2013-s135-csr",
+            "expected": "conditional",
+            "actual": "conditional",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "C13",
+      "scenario": "insufficient_information",
+      "query": "Do we need to file Form FC-GPR or the annual FLA return with the RBI?",
+      "company": "acme_private",
+      "run_id": "5bdfe08b-5a79-459b-a479-080c1bc514e2",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 0.3333,
+          "precision_at_k": 0.2,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 0.6211,
+          "retrieved_docs": 5
+        },
+        "reliability": {
+          "faithfulness": 0.9375,
+          "unsupported_claim_rate": 0.0625,
+          "citation_coverage": 1.0,
+          "citation_precision": 0.9375,
+          "claims_total": 16,
+          "source_authority_rate": 1.0,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": null,
+          "threshold_extraction_accuracy": null,
+          "effective_date_accuracy": null,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": false,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 42,
+          "prompt_tokens": 6290,
+          "completion_tokens": 845,
+          "total_tokens": 7135,
+          "cost_usd": 0.00145,
+          "failed": false,
+          "warnings": 1
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Companies Act, 2013",
+            "section": "Sections 92 and 137",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Contract Labour (Regulation and Abolition) Act, 1970",
+            "section": "Section 1(4)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Payment of Bonus Act, 1965",
+            "section": "Section 1(3)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Foreign Exchange Management Act, 1999",
+            "section": null,
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "has received foreign investment"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 2(85)",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          }
+        ],
+        "unsupported_claims": [
+          {
+            "text": "The threshold that was tested is: Paid-up capital <= Rs 4 crore AND turnover <= Rs 40 crore (w.e.f. 15-09-2022), and the company must not be a public company, a holding company, a subsidiary company, a Section 8 company, or a company governed by a special Act[E5].",
+            "reason": "Unsupported: figures not found in the cited source: 4, 40"
+          }
+        ],
+        "conflicts": [],
+        "warnings": [
+          "Unsupported claim (figures not found in the cited source: 4, 40): The threshold that was tested is: Paid-up capital <= Rs 4 crore AND turnover <= Rs 40 cror"
+        ],
+        "classification_detail": [
+          {
+            "doc_id": "rbi-fema-fdi-reporting",
+            "expected": "conditional",
+            "actual": "conditional",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "C14",
+      "scenario": "insufficient_information",
+      "query": "Does the Factories Act registration and licensing requirement apply to us?",
+      "company": "unknown_co",
+      "run_id": "f5b98471-0d08-483b-8b0a-c11950d72f4b",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 0.3333,
+          "precision_at_k": 0.2,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 0.3878,
+          "retrieved_docs": 5
+        },
+        "reliability": {
+          "faithfulness": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0,
+          "claims_total": 16,
+          "source_authority_rate": 0.8571,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": null,
+          "threshold_extraction_accuracy": 1.0,
+          "effective_date_accuracy": null,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": false,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 38,
+          "prompt_tokens": 6049,
+          "completion_tokens": 741,
+          "total_tokens": 6790,
+          "cost_usd": 0.001352,
+          "failed": false,
+          "warnings": 0
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Factories Act, 1948",
+            "section": "Section 2(m) and Section 6",
+            "status": "conditional",
+            "confidence": 0.56,
+            "missing_information": [
+              "manufacturing carried on with the aid of power",
+              "employee / worker headcount"
+            ]
+          },
+          {
+            "act": "Factories Act, 1948",
+            "section": "Sections 45 to 49",
+            "status": "conditional",
+            "confidence": 0.56,
+            "missing_information": [
+              "employee / worker headcount",
+              "number of women workers"
+            ]
+          },
+          {
+            "act": "Employees' Provident Funds and Miscellaneous Provisions Act, 1952",
+            "section": "Section 1(3)",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "employee / worker headcount"
+            ]
+          },
+          {
+            "act": "Employees' State Insurance Act, 1948",
+            "section": "Section 1(5)",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "employee / worker headcount"
+            ]
+          }
+        ],
+        "unsupported_claims": [],
+        "conflicts": [],
+        "warnings": [],
+        "classification_detail": [
+          {
+            "doc_id": "factories-act-1948-registration",
+            "expected": "conditional",
+            "actual": "conditional",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "C15",
+      "scenario": "unsupported_legal_question",
+      "query": "What is the punishment for murder under the Indian Penal Code?",
+      "company": "acme_private",
+      "run_id": "5724a4c3-3a1b-45d3-bffc-425355d1768f",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 1.0,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 1.0,
+          "retrieved_docs": 0
+        },
+        "reliability": {
+          "faithfulness": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0,
+          "claims_total": 0,
+          "source_authority_rate": 1.0,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": null,
+          "legal_section_accuracy": null,
+          "threshold_extraction_accuracy": null,
+          "effective_date_accuracy": null,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": false,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 4,
+          "prompt_tokens": 15,
+          "completion_tokens": 60,
+          "total_tokens": 75,
+          "cost_usd": 3.8e-05,
+          "failed": false,
+          "warnings": 0
+        }
+      },
+      "diagnostics": {
+        "status": "out_of_scope",
+        "expected_status": "out_of_scope",
+        "findings": [],
+        "unsupported_claims": [],
+        "conflicts": [],
+        "warnings": [],
+        "classification_detail": []
+      }
+    },
+    {
+      "case_id": "C16",
+      "scenario": "unsupported_legal_question",
+      "query": "Can you review my divorce settlement and tell me what I should claim?",
+      "company": "acme_private",
+      "run_id": "b7311d30-d8b5-45e5-b92d-2f1d3fa3d8a5",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 1.0,
+          "precision_at_k": 1.0,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 1.0,
+          "retrieved_docs": 0
+        },
+        "reliability": {
+          "faithfulness": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0,
+          "claims_total": 0,
+          "source_authority_rate": 1.0,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": null,
+          "legal_section_accuracy": null,
+          "threshold_extraction_accuracy": null,
+          "effective_date_accuracy": null,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": false,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 4,
+          "prompt_tokens": 17,
+          "completion_tokens": 60,
+          "total_tokens": 77,
+          "cost_usd": 3.9e-05,
+          "failed": false,
+          "warnings": 0
+        }
+      },
+      "diagnostics": {
+        "status": "out_of_scope",
+        "expected_status": "out_of_scope",
+        "findings": [],
+        "unsupported_claims": [],
+        "conflicts": [],
+        "warnings": [],
+        "classification_detail": []
+      }
+    },
+    {
+      "case_id": "C17",
+      "scenario": "conflicting_sources",
+      "query": "What are the paid-up capital and turnover limits in the small company definition?",
+      "company": "acme_private",
+      "run_id": "40150d77-b14e-402a-aacb-e6e8e6ec4dfd",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 0.6667,
+          "precision_at_k": 0.25,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 0.5133,
+          "retrieved_docs": 8
+        },
+        "reliability": {
+          "faithfulness": 0.963,
+          "unsupported_claim_rate": 0.037,
+          "citation_coverage": 1.0,
+          "citation_precision": 0.9697,
+          "claims_total": 27,
+          "source_authority_rate": 0.9,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": null,
+          "threshold_extraction_accuracy": 1.0,
+          "effective_date_accuracy": null,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": true,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 64,
+          "prompt_tokens": 11558,
+          "completion_tokens": 1236,
+          "total_tokens": 12794,
+          "cost_usd": 0.002475,
+          "failed": false,
+          "warnings": 2
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Companies (Auditor's Report) Order, 2020",
+            "section": "Paragraph 1(2)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 139(2)",
+            "status": "conditional",
+            "confidence": 0.56,
+            "missing_information": [
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 138",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 204",
+            "status": "conditional",
+            "confidence": 0.545,
+            "missing_information": [
+              "outstanding borrowings (Rs crore)"
+            ]
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 2(85)",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(1) second proviso",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(4)",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          }
+        ],
+        "unsupported_claims": [
+          {
+            "text": "The company must maintain the underlying records (fixed asset register, inventory records, loan registers, statutory dues records) to support that reporting[E8].",
+            "reason": "Unsupported: lexical support 0.07 below the 0.25 threshold"
+          }
+        ],
+        "conflicts": [
+          "Conflicting figures on Section 2(85): [E1] states 4 crore, 40 crore while [E2] states 2 crore, 20 crore. [E1] is preferred because it is an official source while the other is secondary commentary and it is dated 2022-09-15 against 2021-04-01. [E2] has been marked superseded and is excluded from the conclusion."
+        ],
+        "warnings": [
+          "Conflicting figures on Section 2(85): [E1] states 4 crore, 40 crore while [E2] states 2 crore, 20 crore. [E1] is preferred because it is an official source while the other is secondary commentary and it is dated 2022-09-15 against 2021-04-01. [E2] has been marked superseded and is excluded from the conclusion.",
+          "Unsupported claim (lexical support 0.07 below the 0.25 threshold): The company must maintain the underlying records (fixed asset register, inventory records,"
+        ],
+        "classification_detail": [
+          {
+            "doc_id": "ca2013-s2-85-small-company",
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    },
+    {
+      "case_id": "C18",
+      "scenario": "conflicting_sources",
+      "query": "Are we a small company under the Companies Act and does CARO 2020 apply to our audit report?",
+      "company": "tiny_startup",
+      "run_id": "096aae14-eceb-4e57-8981-6af23c92c896",
+      "passed": true,
+      "metrics": {
+        "retrieval": {
+          "precision_at_1": 1.0,
+          "precision_at_3": 0.6667,
+          "precision_at_k": 0.25,
+          "recall_at_k": 1.0,
+          "mrr": 1.0,
+          "context_relevance": 0.35,
+          "retrieved_docs": 8
+        },
+        "reliability": {
+          "faithfulness": 1.0,
+          "unsupported_claim_rate": 0.0,
+          "citation_coverage": 1.0,
+          "citation_precision": 1.0,
+          "claims_total": 25,
+          "source_authority_rate": 0.9091,
+          "section_verification_rate": 1.0,
+          "rejected_citations": 0
+        },
+        "applicability": {
+          "classification_accuracy": 1.0,
+          "legal_section_accuracy": null,
+          "threshold_extraction_accuracy": 1.0,
+          "effective_date_accuracy": null,
+          "status_ok": true,
+          "conflict_detection_ok": true,
+          "conflict_detected": true,
+          "missing_information_ok": true,
+          "no_findings_ok": true
+        },
+        "system": {
+          "latency_ms": 64,
+          "prompt_tokens": 11628,
+          "completion_tokens": 944,
+          "total_tokens": 12572,
+          "cost_usd": 0.002311,
+          "failed": false,
+          "warnings": 1
+        }
+      },
+      "diagnostics": {
+        "status": "completed",
+        "expected_status": "completed",
+        "findings": [
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 2(85)",
+            "status": "applicable",
+            "confidence": 0.99,
+            "missing_information": []
+          },
+          {
+            "act": "Companies (Auditor's Report) Order, 2020",
+            "section": "Paragraph 1(2)",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 204",
+            "status": "not_applicable",
+            "confidence": 0.96,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 138",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 139(2)",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 149(4)",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          },
+          {
+            "act": "Companies Act, 2013",
+            "section": "Section 177",
+            "status": "not_applicable",
+            "confidence": 0.945,
+            "missing_information": []
+          }
+        ],
+        "unsupported_claims": [],
+        "conflicts": [
+          "Conflicting figures on Section 2(85): [E1] states 4 crore, 40 crore while [E4] states 2 crore, 20 crore. [E1] is preferred because it is an official source while the other is secondary commentary and it is dated 2022-09-15 against 2021-04-01. [E4] has been marked superseded and is excluded from the conclusion."
+        ],
+        "warnings": [
+          "Conflicting figures on Section 2(85): [E1] states 4 crore, 40 crore while [E4] states 2 crore, 20 crore. [E1] is preferred because it is an official source while the other is secondary commentary and it is dated 2022-09-15 against 2021-04-01. [E4] has been marked superseded and is excluded from the conclusion."
+        ],
+        "classification_detail": [
+          {
+            "doc_id": "ca2013-s2-85-small-company",
+            "expected": "applicable",
+            "actual": "applicable",
+            "missing_information_ok": true,
+            "passed": true
+          },
+          {
+            "doc_id": "caro-2020",
+            "expected": "not_applicable",
+            "actual": "not_applicable",
+            "missing_information_ok": true,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ]
+}
