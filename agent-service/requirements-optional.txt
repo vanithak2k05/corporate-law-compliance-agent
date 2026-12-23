@@ -1,0 +1,6 @@
+# Optional extras. None of these are needed for the default offline run.
+#
+#   faiss-cpu                -> VECTOR_BACKEND=faiss
+#   sentence-transformers    -> EMBEDDING_MODEL=sentence-transformers/all-MiniLM-L6-v2
+faiss-cpu==1.9.0.post1
+sentence-transformers==3.3.1

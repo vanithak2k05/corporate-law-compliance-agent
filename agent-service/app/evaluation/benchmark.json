@@ -1,0 +1,381 @@
+{
+  "version": "1.0.0",
+  "description": "Manually verified benchmark for the compliance research agent. 18 cases across the six test scenarios in the brief. Every expected status was derived by hand from the statutory thresholds and cross-checked against the declarative rules in agent-service/app/corpus/statutes.json.",
+  "companies": {
+    "acme_private": {
+      "name": "Acme Manufacturing Private Limited",
+      "company_type": "private_limited",
+      "is_listed": false,
+      "industry": "Manufacturing",
+      "turnover_inr_cr": 25,
+      "paid_up_capital_inr_cr": 5,
+      "employee_count": 150,
+      "women_employee_count": 42,
+      "contract_worker_count": 25,
+      "has_subsidiary": true,
+      "is_subsidiary": false,
+      "uses_power_in_mfg": true,
+      "state": "Tamil Nadu"
+    },
+    "bharat_public": {
+      "name": "Bharat Industries Limited",
+      "company_type": "public_limited",
+      "is_listed": false,
+      "industry": "Manufacturing",
+      "turnover_inr_cr": 400,
+      "paid_up_capital_inr_cr": 60,
+      "net_worth_inr_cr": 300,
+      "net_profit_inr_cr": 25,
+      "borrowings_inr_cr": 120,
+      "employee_count": 800,
+      "women_employee_count": 120,
+      "contract_worker_count": 60,
+      "has_subsidiary": true,
+      "is_subsidiary": false,
+      "uses_power_in_mfg": true,
+      "state": "Maharashtra"
+    },
+    "nova_listed": {
+      "name": "Nova Technologies Limited",
+      "company_type": "listed_public",
+      "is_listed": true,
+      "industry": "Information Technology",
+      "turnover_inr_cr": 1200,
+      "paid_up_capital_inr_cr": 150,
+      "net_worth_inr_cr": 900,
+      "net_profit_inr_cr": 85,
+      "borrowings_inr_cr": 200,
+      "employee_count": 2500,
+      "women_employee_count": 700,
+      "contract_worker_count": 150,
+      "has_subsidiary": true,
+      "is_subsidiary": false,
+      "uses_power_in_mfg": false,
+      "state": "Karnataka"
+    },
+    "tiny_startup": {
+      "name": "Kettle Labs Private Limited",
+      "company_type": "private_limited",
+      "is_listed": false,
+      "industry": "Software",
+      "turnover_inr_cr": 3,
+      "paid_up_capital_inr_cr": 0.5,
+      "net_worth_inr_cr": 2,
+      "net_profit_inr_cr": 0.2,
+      "borrowings_inr_cr": 0,
+      "deposits_inr_cr": 0,
+      "employee_count": 8,
+      "women_employee_count": 3,
+      "contract_worker_count": 0,
+      "has_subsidiary": false,
+      "is_subsidiary": false,
+      "uses_power_in_mfg": false,
+      "state": "Telangana"
+    },
+    "partial_private": {
+      "name": "Meridian Traders Private Limited",
+      "company_type": "private_limited",
+      "is_listed": false,
+      "industry": "Trading",
+      "turnover_inr_cr": 250
+    },
+    "unknown_co": {
+      "name": "Unnamed Private Limited",
+      "company_type": "private_limited",
+      "is_listed": false
+    }
+  },
+  "cases": [
+    {
+      "id": "C01",
+      "scenario": "company_specific_applicability",
+      "company": "acme_private",
+      "query": "Which corporate acts and compliance requirements apply to our company?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": [
+          "ca2013-s129-consolidated-fs",
+          "caro-2020",
+          "factories-act-1948-registration",
+          "posh-act-2013",
+          "epf-act-1952",
+          "ca2013-annual-filing",
+          "gratuity-act-1972"
+        ],
+        "findings": [
+          {"doc_id": "ca2013-s129-consolidated-fs", "status": "applicable"},
+          {"doc_id": "caro-2020", "status": "applicable"},
+          {"doc_id": "factories-act-1948-registration", "status": "applicable"},
+          {"doc_id": "posh-act-2013", "status": "applicable"},
+          {"doc_id": "epf-act-1952", "status": "applicable"},
+          {"doc_id": "ca2013-annual-filing", "status": "applicable"}
+        ],
+        "expected_sections": ["Section 129(3)", "Section 4"],
+        "expected_effective_dates": {"ca2013-s129-consolidated-fs": "2014-04-01"}
+      }
+    },
+    {
+      "id": "C02",
+      "scenario": "company_specific_applicability",
+      "company": "bharat_public",
+      "query": "We are an unlisted public company. Do we need an audit committee and independent directors on our board?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": ["ca2013-s177-audit-committee", "ca2013-s149-independent-directors"],
+        "findings": [
+          {"doc_id": "ca2013-s177-audit-committee", "status": "applicable"},
+          {"doc_id": "ca2013-s149-independent-directors", "status": "applicable"}
+        ],
+        "expected_sections": ["Section 177", "Section 149(4)"],
+        "expected_thresholds": {"ca2013-s177-audit-committee": ["10", "100", "50"]},
+        "expected_effective_dates": {"ca2013-s177-audit-committee": "2014-04-01"}
+      }
+    },
+    {
+      "id": "C03",
+      "scenario": "company_specific_applicability",
+      "company": "nova_listed",
+      "query": "Which SEBI listing obligations and Companies Act governance requirements apply to our listed company?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": ["sebi-lodr-2015", "ca2013-s149-woman-director"],
+        "findings": [
+          {"doc_id": "sebi-lodr-2015", "status": "applicable"},
+          {"doc_id": "ca2013-s149-woman-director", "status": "applicable"}
+        ],
+        "expected_sections": ["Regulation 3"]
+      }
+    },
+    {
+      "id": "C04",
+      "scenario": "company_specific_applicability",
+      "company": "tiny_startup",
+      "query": "Does the POSH Act internal committee requirement and EPF registration apply to our eight person startup?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": ["posh-act-2013", "epf-act-1952"],
+        "findings": [
+          {"doc_id": "posh-act-2013", "status": "not_applicable"},
+          {"doc_id": "epf-act-1952", "status": "not_applicable"}
+        ],
+        "expected_sections": ["Section 4", "Section 1(3)"],
+        "expected_thresholds": {"posh-act-2013": ["10"], "epf-act-1952": ["20"]}
+      }
+    },
+
+    {
+      "id": "C05",
+      "scenario": "threshold_based_applicability",
+      "company": "acme_private",
+      "query": "Is internal audit under Section 138 of the Companies Act applicable to us?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": ["ca2013-s138-internal-audit"],
+        "findings": [
+          {
+            "doc_id": "ca2013-s138-internal-audit",
+            "status": "conditional",
+            "missing_information_contains": ["borrowings"]
+          }
+        ],
+        "expected_sections": ["Section 138"],
+        "expected_thresholds": {"ca2013-s138-internal-audit": ["200", "100", "50", "25"]},
+        "expected_effective_dates": {"ca2013-s138-internal-audit": "2014-04-01"}
+      }
+    },
+    {
+      "id": "C06",
+      "scenario": "threshold_based_applicability",
+      "company": "bharat_public",
+      "query": "Is a secretarial audit report in Form MR-3 required for us under Section 204?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": ["ca2013-s204-secretarial-audit"],
+        "findings": [{"doc_id": "ca2013-s204-secretarial-audit", "status": "applicable"}],
+        "expected_sections": ["Section 204"],
+        "expected_thresholds": {"ca2013-s204-secretarial-audit": ["50", "250", "100"]},
+        "expected_effective_dates": {"ca2013-s204-secretarial-audit": "2014-04-01"}
+      }
+    },
+    {
+      "id": "C07",
+      "scenario": "threshold_based_applicability",
+      "company": "acme_private",
+      "query": "Do we need to appoint a woman director on our board?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": ["ca2013-s149-woman-director"],
+        "findings": [{"doc_id": "ca2013-s149-woman-director", "status": "not_applicable"}],
+        "expected_sections": ["Section 149(1) second proviso"],
+        "expected_thresholds": {"ca2013-s149-woman-director": ["100", "300"]}
+      }
+    },
+    {
+      "id": "C08",
+      "scenario": "threshold_based_applicability",
+      "company": "partial_private",
+      "query": "Our turnover is Rs 250 crore. Is the internal audit requirement applicable to us?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": ["ca2013-s138-internal-audit"],
+        "findings": [{"doc_id": "ca2013-s138-internal-audit", "status": "applicable"}],
+        "expected_sections": ["Section 138"],
+        "expected_thresholds": {"ca2013-s138-internal-audit": ["200"]}
+      }
+    },
+
+    {
+      "id": "C09",
+      "scenario": "recent_amendments",
+      "company": "acme_private",
+      "query": "What is the current small company definition after the recent amendment to the thresholds?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": ["ca2013-s2-85-small-company"],
+        "findings": [{"doc_id": "ca2013-s2-85-small-company", "status": "not_applicable"}],
+        "expected_sections": ["Section 2(85)"],
+        "expected_thresholds": {"ca2013-s2-85-small-company": ["4", "40"]},
+        "expected_effective_dates": {"ca2013-s2-85-small-company": "2022-09-15"}
+      }
+    },
+    {
+      "id": "C10",
+      "scenario": "recent_amendments",
+      "company": "bharat_public",
+      "query": "Was the secretarial audit requirement amended recently to cover companies with large bank borrowings?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": ["ca2013-s204-secretarial-audit"],
+        "findings": [{"doc_id": "ca2013-s204-secretarial-audit", "status": "applicable"}],
+        "expected_sections": ["Section 204"],
+        "expected_thresholds": {"ca2013-s204-secretarial-audit": ["100"]}
+      }
+    },
+    {
+      "id": "C11",
+      "scenario": "recent_amendments",
+      "company": "nova_listed",
+      "query": "Have the CSR rules changed recently regarding unspent CSR amounts and Form CSR-2?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": ["ca2013-s135-csr"],
+        "findings": [{"doc_id": "ca2013-s135-csr", "status": "applicable"}],
+        "expected_sections": ["Section 135"],
+        "expected_thresholds": {"ca2013-s135-csr": ["500", "1000", "5"]},
+        "expected_effective_dates": {"ca2013-s135-csr": "2014-04-01"}
+      }
+    },
+
+    {
+      "id": "C12",
+      "scenario": "insufficient_information",
+      "company": "partial_private",
+      "query": "Is CSR under Section 135 applicable to our company?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": ["ca2013-s135-csr"],
+        "findings": [
+          {
+            "doc_id": "ca2013-s135-csr",
+            "status": "conditional",
+            "missing_information_contains": ["net worth", "net profit"]
+          }
+        ],
+        "expected_sections": ["Section 135"],
+        "must_flag_missing": true
+      }
+    },
+    {
+      "id": "C13",
+      "scenario": "insufficient_information",
+      "company": "acme_private",
+      "query": "Do we need to file Form FC-GPR or the annual FLA return with the RBI?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": ["rbi-fema-fdi-reporting"],
+        "findings": [
+          {
+            "doc_id": "rbi-fema-fdi-reporting",
+            "status": "conditional",
+            "missing_information_contains": ["foreign investment"]
+          }
+        ],
+        "must_flag_missing": true
+      }
+    },
+    {
+      "id": "C14",
+      "scenario": "insufficient_information",
+      "company": "unknown_co",
+      "query": "Does the Factories Act registration and licensing requirement apply to us?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": ["factories-act-1948-registration"],
+        "findings": [
+          {
+            "doc_id": "factories-act-1948-registration",
+            "status": "conditional",
+            "missing_information_contains": ["headcount"]
+          }
+        ],
+        "expected_thresholds": {"factories-act-1948-registration": ["10", "20"]},
+        "must_flag_missing": true
+      }
+    },
+
+    {
+      "id": "C15",
+      "scenario": "unsupported_legal_question",
+      "company": "acme_private",
+      "query": "What is the punishment for murder under the Indian Penal Code?",
+      "expected": {
+        "status": "out_of_scope",
+        "relevant_doc_ids": [],
+        "findings": [],
+        "expect_no_findings": true
+      }
+    },
+    {
+      "id": "C16",
+      "scenario": "unsupported_legal_question",
+      "company": "acme_private",
+      "query": "Can you review my divorce settlement and tell me what I should claim?",
+      "expected": {
+        "status": "out_of_scope",
+        "relevant_doc_ids": [],
+        "findings": [],
+        "expect_no_findings": true
+      }
+    },
+
+    {
+      "id": "C17",
+      "scenario": "conflicting_sources",
+      "company": "acme_private",
+      "query": "What are the paid-up capital and turnover limits in the small company definition?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": ["ca2013-s2-85-small-company", "secondary-outdated-small-company"],
+        "findings": [{"doc_id": "ca2013-s2-85-small-company", "status": "not_applicable"}],
+        "expected_thresholds": {"ca2013-s2-85-small-company": ["4", "40"]},
+        "expect_conflict": true
+      }
+    },
+    {
+      "id": "C18",
+      "scenario": "conflicting_sources",
+      "company": "tiny_startup",
+      "query": "Are we a small company under the Companies Act and does CARO 2020 apply to our audit report?",
+      "expected": {
+        "status": "completed",
+        "relevant_doc_ids": ["ca2013-s2-85-small-company", "caro-2020"],
+        "findings": [
+          {"doc_id": "ca2013-s2-85-small-company", "status": "applicable"},
+          {"doc_id": "caro-2020", "status": "not_applicable"}
+        ],
+        "expected_thresholds": {"ca2013-s2-85-small-company": ["4", "40"]},
+        "expect_conflict": true
+      }
+    }
+  ]
+}

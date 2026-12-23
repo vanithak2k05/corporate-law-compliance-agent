@@ -1,0 +1,1853 @@
+{
+  "version": "2026-12-23",
+  "jurisdiction": "India",
+  "disclaimer": "Cached snapshot used by the OFFLINE search provider and by the deterministic threshold rules engine. 'provision_text' is a concise restatement of the operative provision, not a verbatim quotation; 'url' points at the publisher's official entry point and 'locator' names the exact instrument and section to open there. When SEARCH_PROVIDER=tavily|serpapi the system retrieves live pages and deep links instead, and page text replaces these restatements. Informational only - not legal advice.",
+  "documents": [
+    {
+      "id": "ca2013-s135-csr",
+      "act": "Companies Act, 2013",
+      "section": "Section 135",
+      "rule_ref": "Companies (Corporate Social Responsibility Policy) Rules, 2014",
+      "title": "Corporate Social Responsibility",
+      "publisher": "Ministry of Corporate Affairs",
+      "domain": "mca.gov.in",
+      "url": "https://www.mca.gov.in/",
+      "locator": "Companies Act, 2013 - Section 135 (Corporate Social Responsibility)",
+      "search_hint": "Companies Act 2013 Section 135 CSR applicability net worth 500 crore turnover 1000 crore net profit 5 crore",
+      "authority_tier": "official",
+      "effective_date": "2014-04-01",
+      "last_amended": "2021-01-22",
+      "legal_domains": [
+        "corporate",
+        "csr"
+      ],
+      "keywords": [
+        "csr",
+        "corporate social responsibility",
+        "2 per cent",
+        "net profit",
+        "csr committee",
+        "csr-2"
+      ],
+      "provision_text": "Section 135(1) requires every company having, during the immediately preceding financial year, net worth of rupees five hundred crore or more, or turnover of rupees one thousand crore or more, or net profit of rupees five crore or more, to constitute a Corporate Social Responsibility Committee of the Board. Section 135(5) requires such a company to spend, in every financial year, at least two per cent of the average net profits made during the three immediately preceding financial years on CSR activities. Where the amount to be spent does not exceed fifty lakh rupees, the requirement to constitute a CSR Committee is not applicable and the Board discharges the function.",
+      "threshold_text": "Net worth >= Rs 500 crore OR turnover >= Rs 1,000 crore OR net profit >= Rs 5 crore in the immediately preceding financial year.",
+      "compliance_requirement": "Constitute a CSR Committee (unless the obligation is below Rs 50 lakh), adopt a CSR policy, spend at least 2% of average net profits of the three preceding financial years, disclose CSR particulars in the Board's Report, and file Form CSR-2. Unspent amounts must be transferred to an Unspent CSR Account or to a Schedule VII fund.",
+      "obligations": [
+        "Constitute a CSR Committee of the Board under Section 135(1)",
+        "Spend at least 2% of average net profits of the three preceding financial years",
+        "Disclose CSR particulars in the Board's Report (Rule 8)",
+        "File Form CSR-2 with the Registrar",
+        "Transfer unspent amounts under Section 135(5)/135(6)"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public",
+          "opc",
+          "section_8"
+        ],
+        "conditions": {
+          "any": [
+            {
+              "field": "net_worth_inr_cr",
+              "op": "gte",
+              "value": 500,
+              "label": "net worth >= Rs 500 crore"
+            },
+            {
+              "field": "turnover_inr_cr",
+              "op": "gte",
+              "value": 1000,
+              "label": "turnover >= Rs 1,000 crore"
+            },
+            {
+              "field": "net_profit_inr_cr",
+              "op": "gte",
+              "value": 5,
+              "label": "net profit >= Rs 5 crore"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca2013-s138-internal-audit",
+      "act": "Companies Act, 2013",
+      "section": "Section 138",
+      "rule_ref": "Rule 13, Companies (Accounts) Rules, 2014",
+      "title": "Internal Audit",
+      "publisher": "Ministry of Corporate Affairs",
+      "domain": "mca.gov.in",
+      "url": "https://www.mca.gov.in/",
+      "locator": "Companies Act, 2013 - Section 138 read with Rule 13, Companies (Accounts) Rules, 2014",
+      "search_hint": "Companies Act 2013 Section 138 internal audit Rule 13 Companies Accounts Rules turnover 200 crore private company",
+      "authority_tier": "official",
+      "effective_date": "2014-04-01",
+      "last_amended": "2014-04-01",
+      "legal_domains": [
+        "corporate",
+        "audit"
+      ],
+      "keywords": [
+        "internal audit",
+        "internal auditor",
+        "rule 13",
+        "section 138"
+      ],
+      "provision_text": "Section 138 requires prescribed classes of companies to appoint an internal auditor. Rule 13 of the Companies (Accounts) Rules, 2014 prescribes: every listed company; every unlisted public company having paid-up share capital of fifty crore rupees or more, or turnover of two hundred crore rupees or more, or outstanding loans or borrowings from banks or public financial institutions exceeding one hundred crore rupees at any point of time during the preceding financial year, or outstanding deposits of twenty-five crore rupees or more; and every private company having turnover of two hundred crore rupees or more, or outstanding loans or borrowings from banks or public financial institutions exceeding one hundred crore rupees at any point of time during the preceding financial year.",
+      "threshold_text": "Private company: turnover >= Rs 200 crore OR outstanding bank/PFI borrowings > Rs 100 crore. Unlisted public company: paid-up capital >= Rs 50 crore OR turnover >= Rs 200 crore OR bank/PFI borrowings > Rs 100 crore OR deposits >= Rs 25 crore. All listed companies.",
+      "compliance_requirement": "Appoint an internal auditor (a chartered accountant, cost accountant, or such other professional as decided by the Board) and have the Board/Audit Committee determine the scope, functioning, periodicity and methodology for the internal audit.",
+      "obligations": [
+        "Appoint an internal auditor by Board resolution and file Form MGT-14 where applicable",
+        "Board or Audit Committee to formulate the scope and periodicity of internal audit",
+        "Place internal audit reports before the Board/Audit Committee"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public"
+        ],
+        "conditions": {
+          "any": [
+            {
+              "field": "is_listed",
+              "op": "eq",
+              "value": true,
+              "label": "company is listed"
+            },
+            {
+              "all": [
+                {
+                  "field": "company_type",
+                  "op": "in",
+                  "value": [
+                    "public_limited"
+                  ],
+                  "label": "unlisted public company"
+                },
+                {
+                  "any": [
+                    {
+                      "field": "paid_up_capital_inr_cr",
+                      "op": "gte",
+                      "value": 50,
+                      "label": "paid-up capital >= Rs 50 crore"
+                    },
+                    {
+                      "field": "turnover_inr_cr",
+                      "op": "gte",
+                      "value": 200,
+                      "label": "turnover >= Rs 200 crore"
+                    },
+                    {
+                      "field": "borrowings_inr_cr",
+                      "op": "gt",
+                      "value": 100,
+                      "label": "bank/PFI borrowings > Rs 100 crore"
+                    },
+                    {
+                      "field": "deposits_inr_cr",
+                      "op": "gte",
+                      "value": 25,
+                      "label": "deposits >= Rs 25 crore"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "field": "company_type",
+                  "op": "in",
+                  "value": [
+                    "private_limited"
+                  ],
+                  "label": "private company"
+                },
+                {
+                  "any": [
+                    {
+                      "field": "turnover_inr_cr",
+                      "op": "gte",
+                      "value": 200,
+                      "label": "turnover >= Rs 200 crore"
+                    },
+                    {
+                      "field": "borrowings_inr_cr",
+                      "op": "gt",
+                      "value": 100,
+                      "label": "bank/PFI borrowings > Rs 100 crore"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca2013-s139-auditor-rotation",
+      "act": "Companies Act, 2013",
+      "section": "Section 139(2)",
+      "rule_ref": "Rule 5, Companies (Audit and Auditors) Rules, 2014",
+      "title": "Rotation of Auditors",
+      "publisher": "Ministry of Corporate Affairs",
+      "domain": "mca.gov.in",
+      "url": "https://www.mca.gov.in/",
+      "locator": "Companies Act, 2013 - Section 139(2) read with Rule 5, Companies (Audit and Auditors) Rules, 2014",
+      "search_hint": "Companies Act 2013 Section 139(2) auditor rotation Rule 5 private company paid up capital 50 crore",
+      "authority_tier": "official",
+      "effective_date": "2014-04-01",
+      "last_amended": "2017-06-22",
+      "legal_domains": [
+        "corporate",
+        "audit"
+      ],
+      "keywords": [
+        "auditor rotation",
+        "section 139",
+        "rule 5",
+        "statutory auditor",
+        "five year term"
+      ],
+      "provision_text": "Section 139(2) bars prescribed classes of companies from appointing an individual as auditor for more than one term of five consecutive years, or an audit firm for more than two terms of five consecutive years. Rule 5 of the Companies (Audit and Auditors) Rules, 2014 prescribes the classes as: all unlisted public companies having paid-up share capital of rupees ten crore or more; all private limited companies having paid-up share capital of rupees fifty crore or more; and all companies having paid-up share capital below the aforesaid limits but having public borrowings from financial institutions, banks or public deposits of rupees fifty crore or more. Listed companies are covered by the section itself.",
+      "threshold_text": "Listed company; unlisted public company with paid-up capital >= Rs 10 crore; private company with paid-up capital >= Rs 50 crore; or any company with public borrowings/deposits >= Rs 50 crore.",
+      "compliance_requirement": "Rotate the statutory auditor within the prescribed maximum terms, observe the cooling-off period of five years, and pass the appointment resolution at the AGM with Form ADT-1 filed within 15 days.",
+      "obligations": [
+        "Track auditor tenure against the five-year / ten-year limits",
+        "Observe the five-year cooling-off period before re-appointment",
+        "File Form ADT-1 within 15 days of the AGM appointment"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public"
+        ],
+        "conditions": {
+          "any": [
+            {
+              "field": "is_listed",
+              "op": "eq",
+              "value": true,
+              "label": "company is listed"
+            },
+            {
+              "all": [
+                {
+                  "field": "company_type",
+                  "op": "in",
+                  "value": [
+                    "public_limited"
+                  ],
+                  "label": "unlisted public company"
+                },
+                {
+                  "field": "paid_up_capital_inr_cr",
+                  "op": "gte",
+                  "value": 10,
+                  "label": "paid-up capital >= Rs 10 crore"
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "field": "company_type",
+                  "op": "in",
+                  "value": [
+                    "private_limited"
+                  ],
+                  "label": "private company"
+                },
+                {
+                  "field": "paid_up_capital_inr_cr",
+                  "op": "gte",
+                  "value": 50,
+                  "label": "paid-up capital >= Rs 50 crore"
+                }
+              ]
+            },
+            {
+              "field": "borrowings_inr_cr",
+              "op": "gte",
+              "value": 50,
+              "label": "public borrowings/deposits >= Rs 50 crore"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca2013-s149-woman-director",
+      "act": "Companies Act, 2013",
+      "section": "Section 149(1) second proviso",
+      "rule_ref": "Rule 3, Companies (Appointment and Qualification of Directors) Rules, 2014",
+      "title": "Woman Director",
+      "publisher": "Ministry of Corporate Affairs",
+      "domain": "mca.gov.in",
+      "url": "https://www.mca.gov.in/",
+      "locator": "Companies Act, 2013 - Second proviso to Section 149(1) read with Rule 3, Companies (Appointment and Qualification of Directors) Rules, 2014",
+      "search_hint": "Companies Act 2013 woman director Rule 3 paid up capital 100 crore turnover 300 crore public company",
+      "authority_tier": "official",
+      "effective_date": "2014-04-01",
+      "last_amended": "2015-07-01",
+      "legal_domains": [
+        "corporate",
+        "governance"
+      ],
+      "keywords": [
+        "woman director",
+        "rule 3",
+        "board composition",
+        "section 149"
+      ],
+      "provision_text": "The second proviso to Section 149(1) requires such class of companies as may be prescribed to have at least one woman director. Rule 3 of the Companies (Appointment and Qualification of Directors) Rules, 2014 prescribes every listed company and every other public company having paid-up share capital of one hundred crore rupees or more, or turnover of three hundred crore rupees or more. Private companies are outside this class.",
+      "threshold_text": "Every listed company; every other public company with paid-up capital >= Rs 100 crore OR turnover >= Rs 300 crore. Private companies are not covered.",
+      "compliance_requirement": "Appoint at least one woman director on the Board, and fill any intermediate vacancy within three months or before the next Board meeting, whichever is later.",
+      "obligations": [
+        "Appoint at least one woman director",
+        "Fill an intermediate vacancy within 3 months or by the next Board meeting"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "public_limited",
+          "listed_public"
+        ],
+        "conditions": {
+          "any": [
+            {
+              "field": "is_listed",
+              "op": "eq",
+              "value": true,
+              "label": "company is listed"
+            },
+            {
+              "all": [
+                {
+                  "field": "company_type",
+                  "op": "in",
+                  "value": [
+                    "public_limited",
+                    "listed_public"
+                  ],
+                  "label": "public company"
+                },
+                {
+                  "any": [
+                    {
+                      "field": "paid_up_capital_inr_cr",
+                      "op": "gte",
+                      "value": 100,
+                      "label": "paid-up capital >= Rs 100 crore"
+                    },
+                    {
+                      "field": "turnover_inr_cr",
+                      "op": "gte",
+                      "value": 300,
+                      "label": "turnover >= Rs 300 crore"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca2013-s149-independent-directors",
+      "act": "Companies Act, 2013",
+      "section": "Section 149(4)",
+      "rule_ref": "Rule 4, Companies (Appointment and Qualification of Directors) Rules, 2014",
+      "title": "Independent Directors",
+      "publisher": "Ministry of Corporate Affairs",
+      "domain": "mca.gov.in",
+      "url": "https://www.mca.gov.in/",
+      "locator": "Companies Act, 2013 - Section 149(4) read with Rule 4, Companies (Appointment and Qualification of Directors) Rules, 2014",
+      "search_hint": "Companies Act 2013 Section 149(4) independent directors Rule 4 public company paid up capital 10 crore turnover 100 crore",
+      "authority_tier": "official",
+      "effective_date": "2014-04-01",
+      "last_amended": "2017-07-05",
+      "legal_domains": [
+        "corporate",
+        "governance"
+      ],
+      "keywords": [
+        "independent director",
+        "section 149",
+        "rule 4",
+        "board composition"
+      ],
+      "provision_text": "Section 149(4) requires every listed public company to have at least one-third of its total number of directors as independent directors. Rule 4 extends the requirement to the following classes of unlisted public companies, which must have at least two independent directors: public companies having paid-up share capital of ten crore rupees or more; public companies having turnover of one hundred crore rupees or more; and public companies having, in aggregate, outstanding loans, debentures and deposits exceeding fifty crore rupees. Private companies, joint ventures, wholly-owned subsidiaries and dormant companies are exempt from Rule 4.",
+      "threshold_text": "Listed public company: at least 1/3rd of directors. Unlisted public company with paid-up capital >= Rs 10 crore OR turnover >= Rs 100 crore OR aggregate loans/debentures/deposits > Rs 50 crore: at least 2 independent directors. Private companies exempt.",
+      "compliance_requirement": "Appoint the required number of independent directors, obtain declarations of independence under Section 149(7), ensure enrolment in the Independent Directors Databank, and hold at least one separate meeting of independent directors each year.",
+      "obligations": [
+        "Appoint the prescribed number of independent directors",
+        "Obtain annual declaration of independence under Section 149(7)",
+        "Ensure IDs are registered in the Independent Directors Databank (Rule 6)",
+        "Hold at least one separate meeting of independent directors per year"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "public_limited",
+          "listed_public"
+        ],
+        "conditions": {
+          "any": [
+            {
+              "field": "is_listed",
+              "op": "eq",
+              "value": true,
+              "label": "company is listed"
+            },
+            {
+              "all": [
+                {
+                  "field": "company_type",
+                  "op": "in",
+                  "value": [
+                    "public_limited",
+                    "listed_public"
+                  ],
+                  "label": "public company"
+                },
+                {
+                  "any": [
+                    {
+                      "field": "paid_up_capital_inr_cr",
+                      "op": "gte",
+                      "value": 10,
+                      "label": "paid-up capital >= Rs 10 crore"
+                    },
+                    {
+                      "field": "turnover_inr_cr",
+                      "op": "gte",
+                      "value": 100,
+                      "label": "turnover >= Rs 100 crore"
+                    },
+                    {
+                      "field": "borrowings_inr_cr",
+                      "op": "gt",
+                      "value": 50,
+                      "label": "aggregate loans/debentures/deposits > Rs 50 crore"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca2013-s177-audit-committee",
+      "act": "Companies Act, 2013",
+      "section": "Section 177",
+      "rule_ref": "Rule 6, Companies (Meetings of Board and its Powers) Rules, 2014",
+      "title": "Audit Committee",
+      "publisher": "Ministry of Corporate Affairs",
+      "domain": "mca.gov.in",
+      "url": "https://www.mca.gov.in/",
+      "locator": "Companies Act, 2013 - Section 177 read with Rule 6, Companies (Meetings of Board and its Powers) Rules, 2014",
+      "search_hint": "Companies Act 2013 Section 177 audit committee Rule 6 public company private company exemption",
+      "authority_tier": "official",
+      "effective_date": "2014-04-01",
+      "last_amended": "2017-07-13",
+      "legal_domains": [
+        "corporate",
+        "governance",
+        "audit"
+      ],
+      "keywords": [
+        "audit committee",
+        "section 177",
+        "rule 6",
+        "vigil mechanism"
+      ],
+      "provision_text": "Section 177(1) requires the Board of every listed public company and such other class of companies as may be prescribed to constitute an Audit Committee. Rule 6 of the Companies (Meetings of Board and its Powers) Rules, 2014 prescribes all public companies with paid-up share capital of ten crore rupees or more, all public companies having turnover of one hundred crore rupees or more, and all public companies having in aggregate outstanding loans, debentures and deposits exceeding fifty crore rupees. By the MCA exemption notification dated 5 June 2015, private companies are outside the scope of Section 177(1).",
+      "threshold_text": "Listed public company; or public company with paid-up capital >= Rs 10 crore OR turnover >= Rs 100 crore OR aggregate loans/debentures/deposits > Rs 50 crore. Private companies are exempt.",
+      "compliance_requirement": "Constitute an Audit Committee of at least three directors with a majority of independent directors, establish a vigil mechanism under Section 177(9), and record the committee's terms of reference in the Board's Report.",
+      "obligations": [
+        "Constitute an Audit Committee with the prescribed composition",
+        "Establish a vigil mechanism / whistle-blower policy under Section 177(9)",
+        "Disclose the composition in the Board's Report"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "public_limited",
+          "listed_public"
+        ],
+        "conditions": {
+          "any": [
+            {
+              "field": "is_listed",
+              "op": "eq",
+              "value": true,
+              "label": "company is listed"
+            },
+            {
+              "all": [
+                {
+                  "field": "company_type",
+                  "op": "in",
+                  "value": [
+                    "public_limited",
+                    "listed_public"
+                  ],
+                  "label": "public company"
+                },
+                {
+                  "any": [
+                    {
+                      "field": "paid_up_capital_inr_cr",
+                      "op": "gte",
+                      "value": 10,
+                      "label": "paid-up capital >= Rs 10 crore"
+                    },
+                    {
+                      "field": "turnover_inr_cr",
+                      "op": "gte",
+                      "value": 100,
+                      "label": "turnover >= Rs 100 crore"
+                    },
+                    {
+                      "field": "borrowings_inr_cr",
+                      "op": "gt",
+                      "value": 50,
+                      "label": "aggregate loans/debentures/deposits > Rs 50 crore"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca2013-s203-kmp",
+      "act": "Companies Act, 2013",
+      "section": "Section 203",
+      "rule_ref": "Rule 8 and Rule 8A, Companies (Appointment and Remuneration of Managerial Personnel) Rules, 2014",
+      "title": "Appointment of Key Managerial Personnel",
+      "publisher": "Ministry of Corporate Affairs",
+      "domain": "mca.gov.in",
+      "url": "https://www.mca.gov.in/",
+      "locator": "Companies Act, 2013 - Section 203 read with Rules 8 and 8A, Companies (Appointment and Remuneration of Managerial Personnel) Rules, 2014",
+      "search_hint": "Companies Act 2013 Section 203 KMP Rule 8A company secretary paid up capital 10 crore private company",
+      "authority_tier": "official",
+      "effective_date": "2014-04-01",
+      "last_amended": "2020-04-01",
+      "legal_domains": [
+        "corporate",
+        "governance"
+      ],
+      "keywords": [
+        "kmp",
+        "key managerial personnel",
+        "company secretary",
+        "cfo",
+        "managing director",
+        "rule 8a"
+      ],
+      "provision_text": "Section 203 read with Rule 8 requires every listed company and every other public company having a paid-up share capital of ten crore rupees or more to appoint whole-time key managerial personnel, namely a managing director or chief executive officer or manager (and in their absence a whole-time director), a company secretary, and a chief financial officer. Rule 8A separately requires every private company having a paid-up share capital of ten crore rupees or more to appoint a whole-time company secretary.",
+      "threshold_text": "Whole-time KMP: every listed company and every other public company with paid-up capital >= Rs 10 crore. Whole-time company secretary (Rule 8A): every private company with paid-up capital >= Rs 10 crore.",
+      "compliance_requirement": "Appoint the required whole-time KMP by Board resolution, file Form MGT-14 and Form DIR-12, and fill any vacancy within six months.",
+      "obligations": [
+        "Appoint whole-time KMP by Board resolution",
+        "File Form DIR-12 and MGT-14 within 30 days",
+        "Fill any KMP vacancy within six months"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public"
+        ],
+        "conditions": {
+          "any": [
+            {
+              "field": "is_listed",
+              "op": "eq",
+              "value": true,
+              "label": "company is listed"
+            },
+            {
+              "all": [
+                {
+                  "field": "company_type",
+                  "op": "in",
+                  "value": [
+                    "public_limited",
+                    "listed_public"
+                  ],
+                  "label": "public company"
+                },
+                {
+                  "field": "paid_up_capital_inr_cr",
+                  "op": "gte",
+                  "value": 10,
+                  "label": "paid-up capital >= Rs 10 crore"
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "field": "company_type",
+                  "op": "in",
+                  "value": [
+                    "private_limited"
+                  ],
+                  "label": "private company (Rule 8A, company secretary only)"
+                },
+                {
+                  "field": "paid_up_capital_inr_cr",
+                  "op": "gte",
+                  "value": 10,
+                  "label": "paid-up capital >= Rs 10 crore"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca2013-s204-secretarial-audit",
+      "act": "Companies Act, 2013",
+      "section": "Section 204",
+      "rule_ref": "Rule 9, Companies (Appointment and Remuneration of Managerial Personnel) Rules, 2014",
+      "title": "Secretarial Audit",
+      "publisher": "Ministry of Corporate Affairs",
+      "domain": "mca.gov.in",
+      "url": "https://www.mca.gov.in/",
+      "locator": "Companies Act, 2013 - Section 204 read with Rule 9, Companies (Appointment and Remuneration of Managerial Personnel) Rules, 2014",
+      "search_hint": "Companies Act 2013 Section 204 secretarial audit MR-3 Rule 9 paid up capital 50 crore turnover 250 crore borrowings 100 crore 2020 amendment",
+      "authority_tier": "official",
+      "effective_date": "2014-04-01",
+      "last_amended": "2020-04-01",
+      "legal_domains": [
+        "corporate",
+        "governance"
+      ],
+      "keywords": [
+        "secretarial audit",
+        "mr-3",
+        "section 204",
+        "rule 9"
+      ],
+      "provision_text": "Section 204 requires prescribed companies to annex a secretarial audit report in Form MR-3 from a practising company secretary to the Board's Report. Rule 9 prescribes every listed company and every public company having a paid-up share capital of fifty crore rupees or more, or a turnover of two hundred fifty crore rupees or more. With effect from 1 April 2020, Rule 9 was amended to additionally cover every company having outstanding loans or borrowings from banks or public financial institutions of one hundred crore rupees or more, irrespective of whether it is public or private.",
+      "threshold_text": "Listed company; public company with paid-up capital >= Rs 50 crore OR turnover >= Rs 250 crore; OR (w.e.f. 01-04-2020) any company with bank/PFI borrowings >= Rs 100 crore.",
+      "compliance_requirement": "Appoint a practising company secretary as secretarial auditor and annex the Form MR-3 secretarial audit report to the Board's Report for the financial year.",
+      "obligations": [
+        "Appoint a practising company secretary as secretarial auditor",
+        "Annex Form MR-3 to the Board's Report",
+        "Explain every qualification in the MR-3 in the Board's Report"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public"
+        ],
+        "conditions": {
+          "any": [
+            {
+              "field": "is_listed",
+              "op": "eq",
+              "value": true,
+              "label": "company is listed"
+            },
+            {
+              "all": [
+                {
+                  "field": "company_type",
+                  "op": "in",
+                  "value": [
+                    "public_limited",
+                    "listed_public"
+                  ],
+                  "label": "public company"
+                },
+                {
+                  "any": [
+                    {
+                      "field": "paid_up_capital_inr_cr",
+                      "op": "gte",
+                      "value": 50,
+                      "label": "paid-up capital >= Rs 50 crore"
+                    },
+                    {
+                      "field": "turnover_inr_cr",
+                      "op": "gte",
+                      "value": 250,
+                      "label": "turnover >= Rs 250 crore"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "field": "borrowings_inr_cr",
+              "op": "gte",
+              "value": 100,
+              "label": "bank/PFI borrowings >= Rs 100 crore (w.e.f. 01-04-2020)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca2013-s129-consolidated-fs",
+      "act": "Companies Act, 2013",
+      "section": "Section 129(3)",
+      "rule_ref": "Rule 6, Companies (Accounts) Rules, 2014",
+      "title": "Consolidated Financial Statements",
+      "publisher": "Ministry of Corporate Affairs",
+      "domain": "mca.gov.in",
+      "url": "https://www.mca.gov.in/",
+      "locator": "Companies Act, 2013 - Section 129(3) read with Rule 6, Companies (Accounts) Rules, 2014",
+      "search_hint": "Companies Act 2013 Section 129(3) consolidated financial statements subsidiary AOC-1",
+      "authority_tier": "official",
+      "effective_date": "2014-04-01",
+      "last_amended": "2016-07-27",
+      "legal_domains": [
+        "corporate",
+        "accounts"
+      ],
+      "keywords": [
+        "consolidated financial statements",
+        "cfs",
+        "subsidiary",
+        "aoc-1",
+        "section 129"
+      ],
+      "provision_text": "Section 129(3) requires a company having one or more subsidiaries, associate companies or joint ventures to prepare, in addition to its standalone financial statements, a consolidated financial statement of the company and of all the subsidiaries, associates and joint ventures, in the same form and manner as its own, and to lay it before the annual general meeting. A statement containing the salient features of the financial statements of the subsidiaries must be attached in Form AOC-1.",
+      "threshold_text": "Any company having one or more subsidiaries, associate companies or joint ventures. There is no monetary threshold.",
+      "compliance_requirement": "Prepare consolidated financial statements covering all subsidiaries, associates and joint ventures, attach Form AOC-1, and lay the CFS before the annual general meeting along with the standalone accounts.",
+      "obligations": [
+        "Prepare consolidated financial statements under Section 129(3)",
+        "Attach Form AOC-1 with salient features of each subsidiary",
+        "Lay the CFS before the AGM and file with Form AOC-4 CFS"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public",
+          "section_8"
+        ],
+        "conditions": {
+          "any": [
+            {
+              "field": "has_subsidiary",
+              "op": "eq",
+              "value": true,
+              "label": "company has one or more subsidiaries"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca2013-s2-85-small-company",
+      "act": "Companies Act, 2013",
+      "section": "Section 2(85)",
+      "rule_ref": "Companies (Specification of Definitions Details) Amendment Rules, 2022",
+      "title": "Definition of Small Company",
+      "publisher": "Ministry of Corporate Affairs",
+      "domain": "mca.gov.in",
+      "url": "https://www.mca.gov.in/",
+      "locator": "Companies Act, 2013 - Section 2(85) read with Rule 2(1)(t), Companies (Specification of Definitions Details) Rules, 2014 as amended on 15 September 2022",
+      "search_hint": "Companies Act 2013 Section 2(85) small company definition amendment 2022 paid up capital 4 crore turnover 40 crore",
+      "authority_tier": "official",
+      "effective_date": "2022-09-15",
+      "last_amended": "2022-09-15",
+      "legal_domains": [
+        "corporate",
+        "definitions"
+      ],
+      "keywords": [
+        "small company",
+        "section 2(85)",
+        "4 crore",
+        "40 crore",
+        "amendment 2022"
+      ],
+      "provision_text": "Section 2(85) defines a small company as a company, other than a public company, whose paid-up share capital does not exceed the prescribed amount and whose turnover as per the profit and loss account for the immediately preceding financial year does not exceed the prescribed amount. With effect from 15 September 2022, the Companies (Specification of Definitions Details) Amendment Rules, 2022 raised these limits to four crore rupees of paid-up capital and forty crore rupees of turnover. A holding company, a subsidiary company, a company registered under Section 8, and a company governed by any special Act are expressly excluded from the definition regardless of size.",
+      "threshold_text": "Paid-up capital <= Rs 4 crore AND turnover <= Rs 40 crore (w.e.f. 15-09-2022), and the company must not be a public company, a holding company, a subsidiary company, a Section 8 company, or a company governed by a special Act.",
+      "compliance_requirement": "Small company status relaxes several obligations: abridged annual return in Form MGT-7A, exemption from cash flow statements, only two Board meetings a year, and exemption from mandatory auditor rotation and CARO 2020.",
+      "obligations": [
+        "File the abridged annual return in Form MGT-7A instead of MGT-7",
+        "Hold a minimum of two Board meetings per financial year",
+        "Prepare financial statements without a cash flow statement"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "opc"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "field": "company_type",
+              "op": "in",
+              "value": [
+                "private_limited",
+                "opc"
+              ],
+              "label": "not a public company"
+            },
+            {
+              "field": "paid_up_capital_inr_cr",
+              "op": "lte",
+              "value": 4,
+              "label": "paid-up capital <= Rs 4 crore"
+            },
+            {
+              "field": "turnover_inr_cr",
+              "op": "lte",
+              "value": 40,
+              "label": "turnover <= Rs 40 crore"
+            },
+            {
+              "field": "has_subsidiary",
+              "op": "eq",
+              "value": false,
+              "label": "is not a holding company"
+            },
+            {
+              "field": "is_subsidiary",
+              "op": "eq",
+              "value": false,
+              "label": "is not a subsidiary company"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "caro-2020",
+      "act": "Companies (Auditor's Report) Order, 2020",
+      "section": "Paragraph 1(2)",
+      "rule_ref": "CARO 2020",
+      "title": "Companies (Auditor's Report) Order, 2020",
+      "publisher": "Ministry of Corporate Affairs",
+      "domain": "mca.gov.in",
+      "url": "https://www.mca.gov.in/",
+      "locator": "Companies (Auditor's Report) Order, 2020 - Paragraph 1(2) (exclusions)",
+      "search_hint": "CARO 2020 applicability exemption private company paid up capital reserves 1 crore borrowings revenue 10 crore",
+      "authority_tier": "official",
+      "effective_date": "2021-04-01",
+      "last_amended": "2020-12-17",
+      "legal_domains": [
+        "corporate",
+        "audit"
+      ],
+      "keywords": [
+        "caro",
+        "auditor's report order",
+        "caro 2020"
+      ],
+      "provision_text": "CARO 2020 applies to the statutory auditor's report of every company, including a foreign company, for financial years commencing on or after 1 April 2021. Paragraph 1(2) excludes banking companies, insurance companies, Section 8 companies, One Person Companies, small companies, and private limited companies which are not a subsidiary or holding company of a public company and which have paid-up capital and reserves not exceeding one crore rupees, total borrowings not exceeding one crore rupees at any point during the financial year, and total revenue not exceeding ten crore rupees.",
+      "threshold_text": "Applies to all companies except banking, insurance, Section 8, OPC, small companies, and small private companies meeting ALL of: paid-up capital + reserves <= Rs 1 crore, borrowings <= Rs 1 crore, and total revenue <= Rs 10 crore.",
+      "compliance_requirement": "The statutory auditor must report on the twenty-one matters specified in paragraph 3 of the Order as part of the audit report. The company must maintain the underlying records (fixed asset register, inventory records, loan registers, statutory dues records) to support that reporting.",
+      "obligations": [
+        "Maintain proper records of property, plant and equipment and intangible assets",
+        "Maintain inventory and physical verification records",
+        "Keep statutory dues, loan and related-party records available for CARO reporting"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "field": "company_type",
+              "op": "not_in",
+              "value": [
+                "opc",
+                "section_8",
+                "llp",
+                "partnership"
+              ],
+              "label": "not an OPC / Section 8 company / LLP"
+            },
+            {
+              "any": [
+                {
+                  "field": "company_type",
+                  "op": "in",
+                  "value": [
+                    "public_limited",
+                    "listed_public"
+                  ],
+                  "label": "public company"
+                },
+                {
+                  "field": "turnover_inr_cr",
+                  "op": "gt",
+                  "value": 10,
+                  "label": "total revenue > Rs 10 crore"
+                },
+                {
+                  "field": "paid_up_capital_inr_cr",
+                  "op": "gt",
+                  "value": 1,
+                  "label": "paid-up capital + reserves > Rs 1 crore"
+                },
+                {
+                  "field": "is_subsidiary",
+                  "op": "eq",
+                  "value": true,
+                  "label": "is a subsidiary of another company"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ind-as-rules-2015",
+      "act": "Companies (Indian Accounting Standards) Rules, 2015",
+      "section": "Rule 4",
+      "rule_ref": "Rule 4(1)(ii)-(iii)",
+      "title": "Applicability of Ind AS",
+      "publisher": "Ministry of Corporate Affairs",
+      "domain": "mca.gov.in",
+      "url": "https://www.mca.gov.in/",
+      "locator": "Companies (Indian Accounting Standards) Rules, 2015 - Rule 4",
+      "search_hint": "Ind AS applicability Rule 4 Companies Indian Accounting Standards Rules 2015 net worth 250 crore unlisted",
+      "authority_tier": "official",
+      "effective_date": "2016-04-01",
+      "last_amended": "2016-03-30",
+      "legal_domains": [
+        "corporate",
+        "accounts"
+      ],
+      "keywords": [
+        "ind as",
+        "indian accounting standards",
+        "net worth 250 crore",
+        "rule 4"
+      ],
+      "provision_text": "Rule 4 of the Companies (Indian Accounting Standards) Rules, 2015 phases in Ind AS. From the accounting period beginning 1 April 2016, Ind AS applies to listed and unlisted companies with net worth of five hundred crore rupees or more. From 1 April 2017, it applies to every listed company and to unlisted companies having net worth of two hundred fifty crore rupees or more. Holding, subsidiary, joint venture and associate companies of a covered company are also required to comply. Once Ind AS is applied, it must be followed in all subsequent years.",
+      "threshold_text": "Unlisted company: net worth >= Rs 250 crore (from FY 2017-18). Any listed company. Also applies to the holding, subsidiary, JV and associate companies of a covered company.",
+      "compliance_requirement": "Prepare financial statements in accordance with Ind AS, restate comparatives for the preceding period, and apply Ind AS consistently in all subsequent financial years.",
+      "obligations": [
+        "Prepare Ind AS compliant financial statements",
+        "Restate comparative figures for the previous period",
+        "Apply Ind AS to group entities (holding, subsidiary, JV, associate)"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public"
+        ],
+        "conditions": {
+          "any": [
+            {
+              "field": "is_listed",
+              "op": "eq",
+              "value": true,
+              "label": "company is listed"
+            },
+            {
+              "field": "net_worth_inr_cr",
+              "op": "gte",
+              "value": 250,
+              "label": "net worth >= Rs 250 crore"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "sebi-lodr-2015",
+      "act": "SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015",
+      "section": "Regulation 3",
+      "rule_ref": "SEBI LODR 2015",
+      "title": "SEBI Listing Obligations and Disclosure Requirements",
+      "publisher": "Securities and Exchange Board of India",
+      "domain": "sebi.gov.in",
+      "url": "https://www.sebi.gov.in/",
+      "locator": "SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 - Regulation 3 and Chapter IV",
+      "search_hint": "SEBI LODR 2015 applicability listed entity regulation 3 corporate governance regulation 17",
+      "authority_tier": "official",
+      "effective_date": "2015-12-01",
+      "last_amended": "2023-06-14",
+      "legal_domains": [
+        "securities",
+        "governance"
+      ],
+      "keywords": [
+        "sebi",
+        "lodr",
+        "listed entity",
+        "corporate governance",
+        "regulation 17"
+      ],
+      "provision_text": "Regulation 3 of the SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015 applies the regulations to any listed entity which has listed designated securities on a recognised stock exchange. The corporate governance provisions in Chapter IV, including Regulation 17 on board composition, apply to listed entities subject to the thresholds in Regulation 15(2). An entity whose equity shares are not listed on a recognised stock exchange is outside the scope of these regulations.",
+      "threshold_text": "Applies only to entities with securities listed on a recognised stock exchange in India. Unlisted companies, including unlisted public and private companies, are outside scope.",
+      "compliance_requirement": "Comply with the continuous disclosure, board composition, committee, and periodic filing obligations applicable to the class of listed securities.",
+      "obligations": [
+        "File quarterly and annual results within the prescribed timelines",
+        "Comply with board and committee composition under Regulations 17-21",
+        "Make disclosure of material events under Regulation 30"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "listed_public",
+          "public_limited"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "field": "is_listed",
+              "op": "eq",
+              "value": true,
+              "label": "securities listed on a recognised stock exchange"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "factories-act-1948-registration",
+      "act": "Factories Act, 1948",
+      "section": "Section 2(m) and Section 6",
+      "rule_ref": "State Factories Rules",
+      "title": "Factory Registration and Licensing",
+      "publisher": "Ministry of Labour and Employment",
+      "domain": "labour.gov.in",
+      "url": "https://labour.gov.in/",
+      "locator": "Factories Act, 1948 - Section 2(m) (definition of factory) and Section 6 (approval, licensing and registration)",
+      "search_hint": "Factories Act 1948 Section 2(m) definition factory ten workers power twenty workers without power registration licence",
+      "authority_tier": "official",
+      "effective_date": "1949-04-01",
+      "last_amended": "1987-12-01",
+      "legal_domains": [
+        "labour",
+        "manufacturing"
+      ],
+      "keywords": [
+        "factories act",
+        "factory",
+        "section 2(m)",
+        "registration",
+        "licence",
+        "ten workers"
+      ],
+      "provision_text": "Section 2(m) defines a factory as any premises where ten or more workers are working or were working on any day of the preceding twelve months and in any part of which a manufacturing process is being carried on with the aid of power, or where twenty or more workers are working and a manufacturing process is carried on without the aid of power. Section 6 empowers the State Government to make rules requiring previous permission for the site, approval of plans, and registration and licensing of factories.",
+      "threshold_text": "10 or more workers with the aid of power, or 20 or more workers without the aid of power, carrying on a manufacturing process.",
+      "compliance_requirement": "Obtain approval of plans and a factory licence from the State Chief Inspector of Factories, register the factory, display the licence, maintain the statutory registers, and renew the licence periodically.",
+      "obligations": [
+        "Obtain and renew the factory licence from the State Factories Department",
+        "Maintain registers of workers, overtime, leave and accidents",
+        "File the annual and half-yearly returns prescribed by the State Factories Rules"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public",
+          "llp",
+          "partnership"
+        ],
+        "conditions": {
+          "any": [
+            {
+              "all": [
+                {
+                  "field": "uses_power_in_mfg",
+                  "op": "eq",
+                  "value": true,
+                  "label": "manufacturing process carried on with the aid of power"
+                },
+                {
+                  "field": "employee_count",
+                  "op": "gte",
+                  "value": 10,
+                  "label": "10 or more workers"
+                }
+              ]
+            },
+            {
+              "all": [
+                {
+                  "field": "uses_power_in_mfg",
+                  "op": "eq",
+                  "value": false,
+                  "label": "manufacturing process without the aid of power"
+                },
+                {
+                  "field": "employee_count",
+                  "op": "gte",
+                  "value": 20,
+                  "label": "20 or more workers"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "factories-act-1948-welfare",
+      "act": "Factories Act, 1948",
+      "section": "Sections 45 to 49",
+      "rule_ref": "State Factories Rules",
+      "title": "Factory Welfare Facilities (Ambulance, Canteen, Shelters, Creche, Welfare Officer)",
+      "publisher": "Ministry of Labour and Employment",
+      "domain": "labour.gov.in",
+      "url": "https://labour.gov.in/",
+      "locator": "Factories Act, 1948 - Sections 45, 46, 47, 48 and 49",
+      "search_hint": "Factories Act 1948 Section 46 canteen 250 workers Section 47 shelters 150 Section 48 creche 30 women Section 49 welfare officer 500",
+      "authority_tier": "official",
+      "effective_date": "1949-04-01",
+      "last_amended": "1987-12-01",
+      "legal_domains": [
+        "labour",
+        "manufacturing",
+        "welfare"
+      ],
+      "keywords": [
+        "canteen",
+        "creche",
+        "shelters",
+        "welfare officer",
+        "ambulance room",
+        "section 46",
+        "section 48"
+      ],
+      "provision_text": "Section 45 requires an ambulance room in every factory employing more than five hundred workers. Section 46 requires a canteen in every factory employing more than two hundred and fifty workers. Section 47 requires adequate shelters, rest rooms and a lunch room in every factory employing more than one hundred and fifty workers. Section 48 requires a creche in every factory where more than thirty women workers are ordinarily employed. Section 49 requires the employment of a welfare officer in every factory employing five hundred or more workers.",
+      "threshold_text": "Shelters/rest rooms: > 150 workers. Canteen: > 250 workers. Creche: > 30 women workers. Ambulance room and welfare officer: 500 or more workers.",
+      "compliance_requirement": "Provide each welfare facility once the corresponding headcount threshold is crossed, in the manner prescribed by the State Factories Rules, and appoint a qualified welfare officer where applicable.",
+      "obligations": [
+        "Provide rest rooms and a lunch room where more than 150 workers are employed",
+        "Provide a canteen where more than 250 workers are employed",
+        "Provide a creche where more than 30 women workers are ordinarily employed",
+        "Appoint a welfare officer where 500 or more workers are employed"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public",
+          "llp",
+          "partnership"
+        ],
+        "conditions": {
+          "any": [
+            {
+              "field": "employee_count",
+              "op": "gt",
+              "value": 150,
+              "label": "more than 150 workers (shelters and rest rooms)"
+            },
+            {
+              "field": "women_employee_count",
+              "op": "gt",
+              "value": 30,
+              "label": "more than 30 women workers (creche)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "posh-act-2013",
+      "act": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+      "section": "Section 4",
+      "rule_ref": "POSH Rules, 2013",
+      "title": "Internal Committee under the POSH Act",
+      "publisher": "Ministry of Women and Child Development",
+      "domain": "labour.gov.in",
+      "url": "https://labour.gov.in/",
+      "locator": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 - Section 4 and Section 21",
+      "search_hint": "POSH Act 2013 Section 4 Internal Committee ten or more employees annual report Section 21",
+      "authority_tier": "official",
+      "effective_date": "2013-12-09",
+      "last_amended": "2013-12-09",
+      "legal_domains": [
+        "labour",
+        "workplace"
+      ],
+      "keywords": [
+        "posh",
+        "sexual harassment",
+        "internal committee",
+        "icc",
+        "section 4"
+      ],
+      "provision_text": "Section 4 requires every employer of a workplace at which ten or more employees are employed to constitute an Internal Committee by written order. The committee must be headed by a woman presiding officer employed at a senior level, include at least two members from amongst employees committed to the cause of women, and include one external member from a non-governmental organisation or a person familiar with issues relating to sexual harassment. Section 21 requires the committee to prepare an annual report and submit it to the employer and the District Officer.",
+      "threshold_text": "Ten or more employees at the workplace. The count includes employees of every kind, whether regular, temporary, ad hoc, contract or on a daily wage basis.",
+      "compliance_requirement": "Constitute an Internal Committee, display the penal consequences of sexual harassment at the workplace, conduct awareness workshops, file the annual report with the District Officer, and disclose the number of complaints in the Board's Report under Rule 8(5)(x) of the Companies (Accounts) Rules, 2014.",
+      "obligations": [
+        "Constitute an Internal Committee by written order under Section 4",
+        "Display the penal consequences of sexual harassment conspicuously at the workplace",
+        "Organise awareness programmes and capacity-building for IC members",
+        "File the annual report with the District Officer under Section 21",
+        "Disclose POSH complaint statistics in the Board's Report"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public",
+          "opc",
+          "llp",
+          "section_8",
+          "partnership"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "field": "employee_count",
+              "op": "gte",
+              "value": 10,
+              "label": "10 or more employees at the workplace"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "epf-act-1952",
+      "act": "Employees' Provident Funds and Miscellaneous Provisions Act, 1952",
+      "section": "Section 1(3)",
+      "rule_ref": "EPF Scheme, 1952",
+      "title": "EPF Registration and Contribution",
+      "publisher": "Employees' Provident Fund Organisation",
+      "domain": "epfindia.gov.in",
+      "url": "https://www.epfindia.gov.in/",
+      "locator": "Employees' Provident Funds and Miscellaneous Provisions Act, 1952 - Section 1(3)",
+      "search_hint": "EPF Act 1952 Section 1(3) applicability twenty or more persons registration ECR 12 percent",
+      "authority_tier": "official",
+      "effective_date": "1952-11-04",
+      "last_amended": "1996-09-22",
+      "legal_domains": [
+        "labour",
+        "social_security"
+      ],
+      "keywords": [
+        "epf",
+        "provident fund",
+        "twenty employees",
+        "ecr",
+        "section 1(3)"
+      ],
+      "provision_text": "Section 1(3) applies the Act to every establishment which is a factory engaged in any industry specified in Schedule I and in which twenty or more persons are employed, and to any other establishment employing twenty or more persons which the Central Government may notify. Once the Act applies to an establishment it continues to apply even if the number of employees subsequently falls below twenty.",
+      "threshold_text": "Twenty or more persons employed. Coverage is irreversible once triggered.",
+      "compliance_requirement": "Register the establishment on the EPFO portal, enrol eligible employees, deduct and deposit contributions at 12% of basic wages plus dearness allowance by the 15th of the following month, and file the monthly Electronic Challan cum Return.",
+      "obligations": [
+        "Register the establishment with EPFO and obtain an establishment code",
+        "Deposit employer and employee contributions by the 15th of the following month",
+        "File the monthly Electronic Challan cum Return (ECR)",
+        "Maintain Form 5, Form 10 and the contribution card records"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public",
+          "opc",
+          "llp",
+          "section_8",
+          "partnership"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "field": "employee_count",
+              "op": "gte",
+              "value": 20,
+              "label": "20 or more persons employed"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "esi-act-1948",
+      "act": "Employees' State Insurance Act, 1948",
+      "section": "Section 1(5)",
+      "rule_ref": "ESI (Central) Rules, 1950",
+      "title": "ESI Registration and Contribution",
+      "publisher": "Employees' State Insurance Corporation",
+      "domain": "esic.gov.in",
+      "url": "https://www.esic.gov.in/",
+      "locator": "Employees' State Insurance Act, 1948 - Section 1(5) read with the applicable State notification",
+      "search_hint": "ESI Act 1948 Section 1(5) applicability ten or more persons wage limit 21000 contribution 3.25 0.75",
+      "authority_tier": "official",
+      "effective_date": "1948-04-19",
+      "last_amended": "2019-07-01",
+      "legal_domains": [
+        "labour",
+        "social_security"
+      ],
+      "keywords": [
+        "esi",
+        "esic",
+        "ten employees",
+        "wage limit 21000",
+        "section 1(5)"
+      ],
+      "provision_text": "Section 1(5) empowers the appropriate Government to extend the Act by notification to any establishment. Most States have notified a threshold of ten or more persons employed; a small number of States apply a threshold of twenty for establishments not using power. The Act covers employees drawing wages up to the prescribed wage ceiling, currently twenty-one thousand rupees a month (twenty-five thousand rupees for employees with disability). Because the trigger depends on a State notification, the exact threshold must be confirmed against the notification for the State in which the establishment is situated.",
+      "threshold_text": "Generally 10 or more persons employed (20 in some States for non-power establishments), covering employees drawing wages up to Rs 21,000 per month. State-notification dependent.",
+      "compliance_requirement": "Register the establishment on the ESIC portal within 15 days of applicability, deposit contributions at 3.25% (employer) and 0.75% (employee) of wages by the 15th of the following month, and file half-yearly returns.",
+      "obligations": [
+        "Register on the ESIC portal within 15 days of the Act becoming applicable",
+        "Deposit contributions by the 15th of the following month",
+        "File half-yearly returns of contributions",
+        "Maintain the accident register in Form 11"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public",
+          "opc",
+          "llp",
+          "section_8",
+          "partnership"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "field": "employee_count",
+              "op": "gte",
+              "value": 10,
+              "label": "10 or more persons employed (State notification dependent)"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "gratuity-act-1972",
+      "act": "Payment of Gratuity Act, 1972",
+      "section": "Section 1(3)",
+      "rule_ref": "Payment of Gratuity (Central) Rules, 1972",
+      "title": "Payment of Gratuity",
+      "publisher": "Ministry of Labour and Employment",
+      "domain": "labour.gov.in",
+      "url": "https://labour.gov.in/",
+      "locator": "Payment of Gratuity Act, 1972 - Section 1(3) and Section 4",
+      "search_hint": "Payment of Gratuity Act 1972 Section 1(3) ten or more employees five years continuous service 20 lakh ceiling",
+      "authority_tier": "official",
+      "effective_date": "1972-09-16",
+      "last_amended": "2018-03-29",
+      "legal_domains": [
+        "labour",
+        "social_security"
+      ],
+      "keywords": [
+        "gratuity",
+        "ten employees",
+        "five years service",
+        "20 lakh",
+        "form f"
+      ],
+      "provision_text": "Section 1(3) applies the Act to every factory, mine, oilfield, plantation, port and railway company, and to every shop or establishment in which ten or more persons are employed or were employed on any day of the preceding twelve months. Section 4 makes gratuity payable on termination of employment after not less than five years of continuous service, at fifteen days' wages for every completed year of service, subject to the ceiling of twenty lakh rupees.",
+      "threshold_text": "Ten or more persons employed on any day in the preceding twelve months. Coverage continues once triggered.",
+      "compliance_requirement": "Obtain nomination in Form F from every employee, display the notice of opening in Form A, maintain gratuity records, and pay gratuity within thirty days of it becoming payable.",
+      "obligations": [
+        "Collect Form F nominations from employees",
+        "File Form A notice of opening with the Controlling Authority",
+        "Pay gratuity within 30 days of it becoming payable",
+        "Provide for the gratuity liability in the financial statements (actuarial valuation)"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public",
+          "opc",
+          "llp",
+          "section_8",
+          "partnership"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "field": "employee_count",
+              "op": "gte",
+              "value": 10,
+              "label": "10 or more persons employed"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bonus-act-1965",
+      "act": "Payment of Bonus Act, 1965",
+      "section": "Section 1(3)",
+      "rule_ref": "Payment of Bonus Rules, 1975",
+      "title": "Payment of Bonus",
+      "publisher": "Ministry of Labour and Employment",
+      "domain": "labour.gov.in",
+      "url": "https://labour.gov.in/",
+      "locator": "Payment of Bonus Act, 1965 - Section 1(3), Section 10 and Section 11",
+      "search_hint": "Payment of Bonus Act 1965 twenty or more persons minimum bonus 8.33 percent maximum 20 percent Form D",
+      "authority_tier": "official",
+      "effective_date": "1965-09-25",
+      "last_amended": "2016-01-01",
+      "legal_domains": [
+        "labour"
+      ],
+      "keywords": [
+        "bonus",
+        "twenty employees",
+        "8.33 percent",
+        "form d"
+      ],
+      "provision_text": "Section 1(3) applies the Act to every factory and to every other establishment in which twenty or more persons are employed on any day during an accounting year. Section 10 requires a minimum bonus of 8.33 per cent of salary or wage, and Section 11 caps the maximum at 20 per cent where allocable surplus permits. Employees drawing salary or wage not exceeding twenty-one thousand rupees a month are eligible.",
+      "threshold_text": "Twenty or more persons employed on any day during the accounting year.",
+      "compliance_requirement": "Compute allocable surplus, pay bonus between 8.33% and 20% within eight months of the close of the accounting year, maintain registers in Forms A, B and C, and file the annual return in Form D.",
+      "obligations": [
+        "Pay statutory bonus within eight months of the close of the accounting year",
+        "Maintain Registers A, B and C",
+        "File the annual return in Form D by 1 February"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public",
+          "opc",
+          "llp",
+          "section_8",
+          "partnership"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "field": "employee_count",
+              "op": "gte",
+              "value": 20,
+              "label": "20 or more persons employed"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "contract-labour-act-1970",
+      "act": "Contract Labour (Regulation and Abolition) Act, 1970",
+      "section": "Section 1(4)",
+      "rule_ref": "Contract Labour (Regulation and Abolition) Central Rules, 1971",
+      "title": "Contract Labour Registration",
+      "publisher": "Ministry of Labour and Employment",
+      "domain": "labour.gov.in",
+      "url": "https://labour.gov.in/",
+      "locator": "Contract Labour (Regulation and Abolition) Act, 1970 - Section 1(4), Section 7 and Section 12",
+      "search_hint": "Contract Labour Regulation Abolition Act 1970 twenty or more contract workmen principal employer registration Form I licence",
+      "authority_tier": "official",
+      "effective_date": "1971-02-10",
+      "last_amended": "1986-01-28",
+      "legal_domains": [
+        "labour"
+      ],
+      "keywords": [
+        "contract labour",
+        "principal employer",
+        "twenty contract workmen",
+        "registration",
+        "licence"
+      ],
+      "provision_text": "Section 1(4) applies the Act to every establishment in which twenty or more workmen are employed or were employed on any day of the preceding twelve months as contract labour, and to every contractor who employs or employed twenty or more workmen on any such day. Section 7 requires the principal employer to obtain a certificate of registration, and Section 12 requires every contractor to obtain a licence. Several State Governments have raised the threshold to fifty contract workmen by notification, so the State position must be checked.",
+      "threshold_text": "Twenty or more contract workmen on any day in the preceding twelve months (raised to fifty in some States by notification).",
+      "compliance_requirement": "The principal employer must register in Form I, ensure every contractor holds a valid licence, maintain Register of Contractors in Form XII, and file the annual return in Form XXV.",
+      "obligations": [
+        "Obtain the principal employer certificate of registration in Form I",
+        "Verify that each contractor holds a valid licence",
+        "Maintain the Register of Contractors (Form XII)",
+        "File the annual return in Form XXV by 15 February"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public",
+          "llp",
+          "partnership"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "field": "contract_worker_count",
+              "op": "gte",
+              "value": 20,
+              "label": "20 or more contract workmen"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "maternity-benefit-act-1961",
+      "act": "Maternity Benefit Act, 1961",
+      "section": "Section 2 and Section 11A",
+      "rule_ref": "Maternity Benefit (Amendment) Act, 2017",
+      "title": "Maternity Benefit and Creche Facility",
+      "publisher": "Ministry of Labour and Employment",
+      "domain": "labour.gov.in",
+      "url": "https://labour.gov.in/",
+      "locator": "Maternity Benefit Act, 1961 - Section 2(1), Section 5 and Section 11A",
+      "search_hint": "Maternity Benefit Act 1961 ten or more employees 26 weeks leave Section 11A creche fifty employees 2017 amendment",
+      "authority_tier": "official",
+      "effective_date": "1961-12-12",
+      "last_amended": "2017-04-01",
+      "legal_domains": [
+        "labour",
+        "welfare"
+      ],
+      "keywords": [
+        "maternity benefit",
+        "26 weeks",
+        "creche",
+        "section 11a",
+        "fifty employees"
+      ],
+      "provision_text": "Section 2(1) applies the Act to every factory, mine or plantation, and to every shop or establishment in which ten or more persons are employed or were employed on any day of the preceding twelve months. Following the Maternity Benefit (Amendment) Act, 2017, Section 5 provides twenty-six weeks of paid maternity leave for the first two children and twelve weeks thereafter. Section 11A requires every establishment having fifty or more employees to provide a creche facility and to allow the mother four visits a day to the creche.",
+      "threshold_text": "Maternity benefit: 10 or more persons employed. Creche facility under Section 11A: 50 or more employees.",
+      "compliance_requirement": "Grant 26 weeks of paid maternity leave for the first two children, provide a creche where 50 or more employees are engaged, inform every woman in writing of her entitlements at the time of appointment, and display the abstract of the Act.",
+      "obligations": [
+        "Grant maternity leave in accordance with Section 5",
+        "Provide a creche facility where 50 or more employees are engaged",
+        "Communicate maternity benefits in writing at the time of appointment",
+        "Display the abstract of the Act at the workplace"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public",
+          "opc",
+          "llp",
+          "section_8",
+          "partnership"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "field": "employee_count",
+              "op": "gte",
+              "value": 10,
+              "label": "10 or more persons employed"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "apprentices-act-1961",
+      "act": "Apprentices Act, 1961",
+      "section": null,
+      "rule_ref": "Apprenticeship Rules, 1992 (as amended)",
+      "title": "Mandatory Engagement of Apprentices",
+      "publisher": "Ministry of Skill Development and Entrepreneurship",
+      "domain": "labour.gov.in",
+      "url": "https://labour.gov.in/",
+      "locator": "Apprentices Act, 1961 read with Rule 7A, Apprenticeship Rules, 1992",
+      "search_hint": "Apprentices Act 1961 mandatory thirty workers 2.5 to 15 percent apprenticeship portal NAPS",
+      "authority_tier": "official",
+      "effective_date": "1963-03-01",
+      "last_amended": "2019-09-25",
+      "legal_domains": [
+        "labour",
+        "skills"
+      ],
+      "keywords": [
+        "apprentices",
+        "apprenticeship",
+        "thirty workers",
+        "naps"
+      ],
+      "provision_text": "Under the Apprentices Act, 1961 as amended and the Apprenticeship Rules, 1992, every establishment having thirty or more workers is required to engage apprentices in a band of two and a half per cent to fifteen per cent of its total strength, including contractual staff, in every financial year. Establishments with between four and twenty-nine workers may engage apprentices on an optional basis.",
+      "threshold_text": "Thirty or more workers (including contractual staff): mandatory engagement of apprentices at 2.5% to 15% of total strength.",
+      "compliance_requirement": "Register on the National Apprenticeship Portal, engage apprentices within the prescribed band, execute and register apprenticeship contracts, and submit the prescribed returns.",
+      "obligations": [
+        "Register the establishment on the apprenticeship portal",
+        "Engage apprentices at 2.5%-15% of total strength each financial year",
+        "Execute and upload apprenticeship contracts",
+        "Submit the prescribed apprenticeship returns"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public",
+          "llp",
+          "partnership"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "field": "employee_count",
+              "op": "gte",
+              "value": 30,
+              "label": "30 or more workers"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "msme-form-1",
+      "act": "Micro, Small and Medium Enterprises Development Act, 2006",
+      "section": "Section 15 read with MCA Order dated 22 January 2019",
+      "rule_ref": "Specified Companies (Furnishing of Information about Payment to Micro and Small Enterprise Suppliers) Order, 2019",
+      "title": "MSME Form I Half-Yearly Return",
+      "publisher": "Ministry of Corporate Affairs",
+      "domain": "mca.gov.in",
+      "url": "https://www.mca.gov.in/",
+      "locator": "Specified Companies (Furnishing of Information about Payment to Micro and Small Enterprise Suppliers) Order, 2019",
+      "search_hint": "MSME Form 1 half yearly return 45 days outstanding micro small enterprise suppliers MCA order 2019",
+      "authority_tier": "official",
+      "effective_date": "2019-01-22",
+      "last_amended": "2019-01-22",
+      "legal_domains": [
+        "corporate",
+        "msme"
+      ],
+      "keywords": [
+        "msme",
+        "form msme-1",
+        "45 days",
+        "micro small enterprise",
+        "half-yearly return"
+      ],
+      "provision_text": "Under Section 15 of the MSMED Act, 2006 a buyer must pay a micro or small enterprise supplier within the agreed period, which cannot exceed forty-five days from the day of acceptance. The MCA Order dated 22 January 2019 requires every specified company whose payments to micro and small enterprise suppliers remain outstanding for more than forty-five days to file a half-yearly return in Form MSME-1, by 31 October for the half year ending 30 September and by 30 April for the half year ending 31 March.",
+      "threshold_text": "Any company with payments to micro or small enterprise suppliers outstanding beyond 45 days from acceptance. No turnover or capital threshold.",
+      "compliance_requirement": "Identify micro and small enterprise suppliers, track ageing beyond 45 days, file Form MSME-1 half-yearly, and disclose the MSME dues and interest in the notes to accounts under Schedule III.",
+      "obligations": [
+        "Collect Udyam registration details from suppliers",
+        "File Form MSME-1 by 30 April and 31 October",
+        "Disclose MSME dues and interest in the notes to accounts"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public",
+          "opc",
+          "section_8"
+        ],
+        "conditions": {
+          "any": [
+            {
+              "field": "company_type",
+              "op": "in",
+              "value": [
+                "private_limited",
+                "public_limited",
+                "listed_public",
+                "opc",
+                "section_8"
+              ],
+              "label": "is a company registered under the Companies Act"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "ca2013-annual-filing",
+      "act": "Companies Act, 2013",
+      "section": "Sections 92 and 137",
+      "rule_ref": "Companies (Management and Administration) Rules, 2014; Companies (Accounts) Rules, 2014",
+      "title": "Annual Return and Filing of Financial Statements",
+      "publisher": "Ministry of Corporate Affairs",
+      "domain": "mca.gov.in",
+      "url": "https://www.mca.gov.in/",
+      "locator": "Companies Act, 2013 - Section 92 (Form MGT-7 / MGT-7A) and Section 137 (Form AOC-4)",
+      "search_hint": "Companies Act 2013 Section 92 annual return MGT-7 Section 137 AOC-4 due date 30 days 60 days AGM",
+      "authority_tier": "official",
+      "effective_date": "2014-04-01",
+      "last_amended": "2021-03-05",
+      "legal_domains": [
+        "corporate",
+        "filings"
+      ],
+      "keywords": [
+        "annual return",
+        "mgt-7",
+        "mgt-7a",
+        "aoc-4",
+        "section 92",
+        "section 137",
+        "annual filing"
+      ],
+      "provision_text": "Section 92 requires every company to prepare an annual return and file it with the Registrar in Form MGT-7 within sixty days of the annual general meeting. One Person Companies and small companies file the abridged Form MGT-7A. Section 137 requires a copy of the financial statements, including consolidated financial statements where applicable, to be filed with the Registrar in Form AOC-4 within thirty days of the annual general meeting.",
+      "threshold_text": "Every company registered under the Companies Act, 2013, with no monetary threshold.",
+      "compliance_requirement": "File Form AOC-4 within 30 days and Form MGT-7 or MGT-7A within 60 days of the AGM, together with Form AOC-4 CFS where consolidated financial statements are required.",
+      "obligations": [
+        "File Form AOC-4 within 30 days of the AGM",
+        "File Form MGT-7 / MGT-7A within 60 days of the AGM",
+        "File Form AOC-4 CFS where consolidated financial statements apply",
+        "File Form DPT-3 by 30 June and DIR-3 KYC by 30 September"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public",
+          "opc",
+          "section_8"
+        ],
+        "conditions": {
+          "any": [
+            {
+              "field": "company_type",
+              "op": "in",
+              "value": [
+                "private_limited",
+                "public_limited",
+                "listed_public",
+                "opc",
+                "section_8"
+              ],
+              "label": "is a company registered under the Companies Act"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "rbi-fema-fdi-reporting",
+      "act": "Foreign Exchange Management Act, 1999",
+      "section": null,
+      "rule_ref": "Master Direction - Reporting under FEMA, 1999",
+      "title": "FDI Reporting (FC-GPR, FLA Return)",
+      "publisher": "Reserve Bank of India",
+      "domain": "rbi.org.in",
+      "url": "https://www.rbi.org.in/",
+      "locator": "RBI Master Direction - Reporting under Foreign Exchange Management Act, 1999 (Single Master Form, FC-GPR, FLA)",
+      "search_hint": "RBI FEMA reporting FC-GPR 30 days FLA return 15 July annual return foreign liabilities assets FIRMS portal",
+      "authority_tier": "official",
+      "effective_date": "2016-01-01",
+      "last_amended": "2023-01-01",
+      "legal_domains": [
+        "forex",
+        "corporate"
+      ],
+      "keywords": [
+        "fema",
+        "fdi",
+        "fc-gpr",
+        "fla return",
+        "rbi",
+        "firms portal",
+        "single master form"
+      ],
+      "provision_text": "Under the RBI Master Direction on Reporting under FEMA, an Indian company issuing capital instruments to a person resident outside India must report the issue in Form FC-GPR through the FIRMS portal within thirty days of the issue of shares. Every Indian company which has received foreign direct investment, or made overseas direct investment, in any previous year including the current year must file the annual Foreign Liabilities and Assets return by 15 July each year.",
+      "threshold_text": "Any Indian company that has received foreign direct investment or holds foreign assets or liabilities. No monetary threshold.",
+      "compliance_requirement": "Report share allotments to non-residents in Form FC-GPR within 30 days through the FIRMS portal, and file the annual FLA return by 15 July based on audited or unaudited accounts.",
+      "obligations": [
+        "File Form FC-GPR within 30 days of allotment to a non-resident",
+        "File the annual FLA return by 15 July",
+        "Maintain the entity master on the FIRMS portal"
+      ],
+      "applicability": {
+        "entity_scope": [
+          "private_limited",
+          "public_limited",
+          "listed_public"
+        ],
+        "conditions": {
+          "all": [
+            {
+              "field": "has_foreign_investment",
+              "op": "eq",
+              "value": true,
+              "label": "company has received foreign investment"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "secondary-commentary-thresholds",
+      "act": "Commentary: Corporate compliance thresholds for Indian private companies",
+      "section": null,
+      "rule_ref": null,
+      "title": "Professional commentary on compliance thresholds (secondary source)",
+      "publisher": "Independent professional commentary",
+      "domain": "compliance-commentary.example.org",
+      "url": "https://compliance-commentary.example.org/india-corporate-thresholds",
+      "locator": "Secondary commentary - corroborative only",
+      "search_hint": "India private limited company compliance checklist thresholds internal audit CSR audit committee",
+      "authority_tier": "secondary",
+      "effective_date": "2024-06-01",
+      "last_amended": "2024-06-01",
+      "legal_domains": [
+        "corporate"
+      ],
+      "keywords": [
+        "compliance checklist",
+        "private company",
+        "thresholds",
+        "commentary"
+      ],
+      "provision_text": "This commentary summarises the principal thresholds applicable to Indian private limited companies: internal audit becomes applicable at a turnover of two hundred crore rupees, CSR becomes applicable at a net profit of five crore rupees, and the audit committee requirement applies only to public companies. It is a secondary source and is used only to corroborate an official source, never as the sole basis for an applicability conclusion.",
+      "threshold_text": "Corroborative only. See the corresponding official MCA source for the operative threshold.",
+      "compliance_requirement": "Refer to the official source. Secondary commentary cannot establish a statutory requirement in this system.",
+      "obligations": [],
+      "applicability": {
+        "entity_scope": [],
+        "conditions": null
+      }
+    },
+    {
+      "id": "secondary-outdated-small-company",
+      "act": "Commentary: Small company definition (OUTDATED)",
+      "section": null,
+      "rule_ref": null,
+      "title": "Outdated blog post on the small company definition (secondary source)",
+      "publisher": "Independent blog",
+      "domain": "startup-legal-notes.example.net",
+      "url": "https://startup-legal-notes.example.net/small-company-definition",
+      "locator": "Secondary commentary - superseded by the 2022 amendment",
+      "search_hint": "small company definition paid up capital 2 crore turnover 20 crore",
+      "authority_tier": "secondary",
+      "effective_date": "2021-04-01",
+      "last_amended": "2021-04-01",
+      "legal_domains": [
+        "corporate",
+        "definitions"
+      ],
+      "keywords": [
+        "small company",
+        "2 crore",
+        "20 crore",
+        "definition"
+      ],
+      "provision_text": "A small company is a private company whose paid-up share capital does not exceed two crore rupees and whose turnover does not exceed twenty crore rupees. Companies within these limits enjoy relaxed board meeting and annual return requirements.",
+      "threshold_text": "Paid-up capital <= Rs 2 crore AND turnover <= Rs 20 crore. NOTE: these figures were superseded with effect from 15 September 2022.",
+      "compliance_requirement": "Superseded. Refer to Section 2(85) as amended in 2022.",
+      "obligations": [],
+      "conflicts_with": [
+        "ca2013-s2-85-small-company"
+      ],
+      "conflict_topic": "Small company monetary limits",
+      "applicability": {
+        "entity_scope": [],
+        "conditions": null
+      }
+    }
+  ]
+}
